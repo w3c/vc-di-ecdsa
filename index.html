@@ -534,9 +534,9 @@ If |options|.|type| does not equal `DataIntegrityProof`, return |cryptosuite|.
 If |options|.|cryptosuite| is `ecdsa-rdfc-2019` or `ecdsa-jcs-2019` then:
             <ol class="algorithm">
               <li>
-Set the values of the parameters `canonScheme`, `hashName`, `sigFunc`, 
-`verifyFunc`, and `proofEncoding` as indicated in [[[#ECDSA-Cryptosuites]]] and
-[[[#ECDSASuiteTable]]].
+Set the values of the parameters `canonScheme`, `hashName`, `sigFunc`,
+`verifyFunc`, `proofEncoding`, `injectContext`, and `hoistContext` as indicated
+in [[[#ECDSA-Cryptosuites]]] and [[[#ECDSASuiteTable]]].
               </li>
               <li>
 Set |cryptosuite|.|createProof| to the algorithm in Section
@@ -649,6 +649,13 @@ family of ECDSA cryptosuites given in [[[#ECDSASuiteTable]]].
             </tr>
           </tbody>
         </table>
+
+        <p>
+The `ecdsa-jcs-2019` cryptosuite sets the |injectContext| and |hoistContext|
+parameters of [[[VC-DATA-INTEGRITY-1.1#CryptosuiteCommonAlgorithms]]] to
+`true`. The `ecdsa-rdfc-2019` cryptosuite leaves both parameters at their
+default value of `false`.
+        </p>
 
         <p class="note">
 The choice of the P-256 or P-384 is made by the issuer, based on desired 
@@ -1218,7 +1225,8 @@ value to the proof options document.
           </li>
           <li>
 Set the proof options <code>@context</code> field to the value of the
-<var>unsecuredDocument.@context</var>.
+<var>unsecuredDocument.@context</var>, since `ecdsa-jcs-2019` sets
+|injectContext| to `true`.
           </li>
           <li>
 Set the <code>proof</code> field of the credential to the augmented proof
@@ -1293,7 +1301,8 @@ value to the proof options document.
           </li>
           <li>
 Set the proof options <code>@context</code> field to the value of the
-<var>unsecuredDocument.@context</var>.
+<var>unsecuredDocument.@context</var>, since `ecdsa-jcs-2019` sets
+|injectContext| to `true`.
           </li>
           <li>
 Set the <code>proof</code> field of the credential to the augmented proof
