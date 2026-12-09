@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://www.w3.org/ns/credentials/examples/v2"
+  ],
+  "id": "urn:uuid:58172aac-d8ba-11ed-83dd-0b3aef56cc33",
+  "type": [
+    "VerifiableCredential",
+    "AlumniCredential"
+  ],
+  "name": "Alumni Credential",
+  "description": "A minimum viable example of an Alumni Credential.",
+  "issuer": "https://vc.example/issuers/5678",
+  "validFrom": "2023-01-01T00:00:00Z",
+  "credentialSubject": {
+    "id": "did:example:abcdefgh",
+    "alumniOf": "The School of Examples"
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "ecdsa-2026",
+    "created": "2026-12-07T18:00:00Z",
+    "verificationMethod": "did:key:z2J9gaZAJvdhWbBPaDzo7eD2kmKdPBFNC2nMddLw3EwKN8x1rgTyVeL8PhX1H9GUCHCWUTdyQuSD1NXa3R5NcTjrbdxtYK7j#z2J9gaZAJvdhWbBPaDzo7eD2kmKdPBFNC2nMddLw3EwKN8x1rgTyVeL8PhX1H9GUCHCWUTdyQuSD1NXa3R5NcTjrbdxtYK7j",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "zoQCxEUiE4nJamPJ2h3zG6AUkjYrga1GoMXjjo3cSaEDkA5uNBbhZz7GvhGFRKiNUD5SCKSJsCN52b99qL48tnfZXH6X5ENeRyeph5faytZQqyE69XF6T16cGNsFBfy2tJFUPJssgTicK78D8kXsHuuZ8D28CB3NQQfZCqEqn5TMmLn4uZJ7"
+  }
+}

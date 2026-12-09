@@ -1478,6 +1478,454 @@ option document.
         data-include="TestVectors/ecdsa-jcs-2019-p384/signedJCSECDSAP384.json" data-include-format="text"></pre>
       </section>
       <section>
+        <h3>Representation: ecdsa-2026, with curve P-384</h3>
+        <p>
+The signer needs to generate a private/public key pair with the private key used
+for signing and the public key made available for verification. The
+representation of the public key,
+and the representation of the private key, are shown below.
+        </p>
+        <pre class="example nohighlight" title="Private and Public keys for Signature"
+        data-include="TestVectors/p384KeyPair.json"
+        data-include-format="text">
+        </pre>
+
+        <p>
+Signing begins with a credential without an attached proof, which is converted
+to canonical form, and then hashed, as shown in the following three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Credential without Proof" data-include="TestVectors/unsigned.json"
+        data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Credential without Proof" data-include="TestVectors/ecdsa-2026-p384/canonDocECDSAP384.txt"
+        data-include-format="text"></pre>
+
+
+        <pre class="example nohighlight" title="Hash of Canonical Credential without Proof (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/docHashECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>
+The next step is to take the proof options document, convert it to canonical form,
+and obtain its hash, as shown in the next three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p384/proofConfigECDSAP384.json" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p384/proofCanonECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Hash of Canonical Proof Options Document (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/proofHashECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>
+Finally, we concatenate the hash of the proof options followed by the hash of the credential without proof, use the private key with the combined hash to
+compute the ECDSA signature, and then base-58-btc encode the signature.
+        </p>
+
+        <pre class="example nohighlight" title="Combine hashes of Proof Options and Credential (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/combinedHashECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/sigHexECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes base-58-btc"
+        data-include="TestVectors/ecdsa-2026-p384/sigBTC58ECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>Assemble the signed credential with the following two steps:</p>
+        <ol>
+          <li>
+Add the <code>proofValue</code> field with the previously computed base-58-btc
+value to the proof options document.
+          </li>
+          <li>
+Set the <code>proof</code> field of the credential to the augmented proof
+option document.
+          </li>
+        </ol>
+
+        <pre class="example nohighlight" title="Signed Credential"
+        data-include="TestVectors/ecdsa-2026-p384/signedECDSAP384.json" data-include-format="text"></pre>
+      </section>
+
+      <section>
+        <h3>Enhanced Example for Representation: ecdsa-2026, with curve P-384</h3>
+        <p>
+Here we again go through the steps of creating an `ecdsa-2026` with curve
+P-384 signed credential but with a more complicated input document. The
+representation of the public key,
+and the representation of the private key, are shown below.
+        </p>
+        <pre class="example nohighlight" title="Private and Public keys for Signature"
+        data-include="TestVectors/p384KeyPair.json"
+        data-include-format="text">
+        </pre>
+
+        <p>
+Signing begins with a credential without an attached proof, which is converted
+to canonical form, and then hashed, as shown in the following three examples.
+Because this credential contains several blank nodes, its canonical form
+depends on the hash function used by RDFC-1.0, which is SHA-384 for
+P-384 keys (see <a href="#canon-and-hash">the RDFC-1.0 hash selection</a>).
+        </p>
+
+        <pre class="example nohighlight" title="Employment Authorization Credential without Proof" data-include="TestVectors/employmentAuth.json"
+        data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Employment Authorization Credential without Proof" data-include="TestVectors/ecdsa-2026-p384/employ/canonDocECDSAP384.txt"
+        data-include-format="text"></pre>
+
+
+        <pre class="example nohighlight" title="Hash of Canonical Credential without Proof (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/employ/docHashECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>
+The next step is to take the proof options document, convert it to canonical form,
+and obtain its hash, as shown in the next three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p384/employ/proofConfigECDSAP384.json" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p384/employ/proofCanonECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Hash of Canonical Proof Options Document (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/employ/proofHashECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>
+Finally, we concatenate the hash of the proof options followed by the hash of the credential without proof, use the private key with the combined hash to
+compute the ECDSA signature, and then base-58-btc encode the signature.
+        </p>
+
+        <pre class="example nohighlight" title="Combine hashes of Proof Options and Credential (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/employ/combinedHashECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/employ/sigHexECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes base-58-btc"
+        data-include="TestVectors/ecdsa-2026-p384/employ/sigBTC58ECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>Assemble the signed credential with the following two steps:</p>
+        <ol>
+          <li>
+Add the <code>proofValue</code> field with the previously computed base-58-btc
+value to the proof options document.
+          </li>
+          <li>
+Set the <code>proof</code> field of the credential to the augmented proof
+option document.
+          </li>
+        </ol>
+
+        <pre class="example nohighlight" title="Signed Employment Authorization Credential"
+        data-include="TestVectors/ecdsa-2026-p384/employ/signedECDSAP384.json" data-include-format="text"></pre>
+      </section>
+
+      <section>
+        <h3>Representation: ecdsa-2026, with curve P-521</h3>
+        <p>
+The signer needs to generate a private/public key pair with the private key used
+for signing and the public key made available for verification. The
+representation of the public key,
+and the representation of the private key, are shown below.
+        </p>
+        <pre class="example nohighlight" title="Private and Public keys for Signature"
+        data-include="TestVectors/p521KeyPair.json"
+        data-include-format="text">
+        </pre>
+
+        <p>
+Signing begins with a credential without an attached proof, which is converted
+to canonical form, and then hashed, as shown in the following three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Credential without Proof" data-include="TestVectors/unsigned.json"
+        data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Credential without Proof" data-include="TestVectors/ecdsa-2026-p521/canonDocECDSAP521.txt"
+        data-include-format="text"></pre>
+
+
+        <pre class="example nohighlight" title="Hash of Canonical Credential without Proof (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/docHashECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>
+The next step is to take the proof options document, convert it to canonical form,
+and obtain its hash, as shown in the next three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p521/proofConfigECDSAP521.json" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p521/proofCanonECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Hash of Canonical Proof Options Document (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/proofHashECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>
+Finally, we concatenate the hash of the proof options followed by the hash of the credential without proof, use the private key with the combined hash to
+compute the ECDSA signature, and then base-58-btc encode the signature.
+        </p>
+
+        <pre class="example nohighlight" title="Combine hashes of Proof Options and Credential (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/combinedHashECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/sigHexECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes base-58-btc"
+        data-include="TestVectors/ecdsa-2026-p521/sigBTC58ECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>Assemble the signed credential with the following two steps:</p>
+        <ol>
+          <li>
+Add the <code>proofValue</code> field with the previously computed base-58-btc
+value to the proof options document.
+          </li>
+          <li>
+Set the <code>proof</code> field of the credential to the augmented proof
+option document.
+          </li>
+        </ol>
+
+        <pre class="example nohighlight" title="Signed Credential"
+        data-include="TestVectors/ecdsa-2026-p521/signedECDSAP521.json" data-include-format="text"></pre>
+      </section>
+
+      <section>
+        <h3>Enhanced Example for Representation: ecdsa-2026, with curve P-521</h3>
+        <p>
+Here we again go through the steps of creating an `ecdsa-2026` with curve
+P-521 signed credential but with a more complicated input document. The
+representation of the public key,
+and the representation of the private key, are shown below.
+        </p>
+        <pre class="example nohighlight" title="Private and Public keys for Signature"
+        data-include="TestVectors/p521KeyPair.json"
+        data-include-format="text">
+        </pre>
+
+        <p>
+Signing begins with a credential without an attached proof, which is converted
+to canonical form, and then hashed, as shown in the following three examples.
+Because this credential contains several blank nodes, its canonical form
+depends on the hash function used by RDFC-1.0, which is SHA-512 for
+P-521 keys (see <a href="#canon-and-hash">the RDFC-1.0 hash selection</a>).
+        </p>
+
+        <pre class="example nohighlight" title="Employment Authorization Credential without Proof" data-include="TestVectors/employmentAuth.json"
+        data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Employment Authorization Credential without Proof" data-include="TestVectors/ecdsa-2026-p521/employ/canonDocECDSAP521.txt"
+        data-include-format="text"></pre>
+
+
+        <pre class="example nohighlight" title="Hash of Canonical Credential without Proof (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/employ/docHashECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>
+The next step is to take the proof options document, convert it to canonical form,
+and obtain its hash, as shown in the next three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p521/employ/proofConfigECDSAP521.json" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p521/employ/proofCanonECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Hash of Canonical Proof Options Document (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/employ/proofHashECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>
+Finally, we concatenate the hash of the proof options followed by the hash of the credential without proof, use the private key with the combined hash to
+compute the ECDSA signature, and then base-58-btc encode the signature.
+        </p>
+
+        <pre class="example nohighlight" title="Combine hashes of Proof Options and Credential (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/employ/combinedHashECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/employ/sigHexECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes base-58-btc"
+        data-include="TestVectors/ecdsa-2026-p521/employ/sigBTC58ECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>Assemble the signed credential with the following two steps:</p>
+        <ol>
+          <li>
+Add the <code>proofValue</code> field with the previously computed base-58-btc
+value to the proof options document.
+          </li>
+          <li>
+Set the <code>proof</code> field of the credential to the augmented proof
+option document.
+          </li>
+        </ol>
+
+        <pre class="example nohighlight" title="Signed Employment Authorization Credential"
+        data-include="TestVectors/ecdsa-2026-p521/employ/signedECDSAP521.json" data-include-format="text"></pre>
+      </section>
+
+      <section>
+        <h3>Representation: ecdsa-jcs-2026 with curve P-384</h3>
+        <p>
+The signer needs to generate a private/public key pair with the private key used
+for signing and the public key made available for verification. The
+representation of the public key,
+and the representation of the private key, are shown below.
+        </p>
+        <pre class="example nohighlight" title="Private and Public keys for Signature"
+        data-include="TestVectors/p384KeyPair.json"
+        data-include-format="text">
+        </pre>
+
+        <p>
+Signing begins with a credential without an attached proof, which is converted
+to canonical form, which is then hashed, as shown in the following three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Credential without Proof" data-include="TestVectors/unsigned.json"
+        data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Credential without Proof" data-include="TestVectors/ecdsa-jcs-2026-p384/canonDocJCSECDSAP384.txt"
+        data-include-format="text"></pre>
+
+
+        <pre class="example nohighlight" title="Hash of Canonical Credential without Proof (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/docHashJCSECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>
+The next step is to take the proof options document, convert it to canonical form,
+and obtain its hash, as shown in the next three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Proof Options Document"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/proofConfigJCSECDSAP384.json" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Proof Options Document"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/proofCanonJCSECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Hash of Canonical Proof Options Document (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/proofHashJCSECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>
+Finally, we concatenate the hash of the proof options followed by the hash of the credential without proof, use the private key with the combined hash to
+compute the ECDSA signature, and then base-58-btc encode the signature.
+        </p>
+
+        <pre class="example nohighlight" title="Combine hashes of Proof Options and Credential (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/combinedHashJCSECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/sigHexJCSECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes base-58-btc"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/sigBTC58JCSECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>Assemble the signed credential with the following three steps:</p>
+        <ol>
+          <li>
+Add the <code>proofValue</code> field with the previously computed base-58-btc
+value to the proof options document.
+          </li>
+          <li>
+Set the proof options <code>@context</code> field to the value of the
+<var>unsecuredDocument.@context</var>, since `ecdsa-jcs-2026` sets
+|injectContext| to `true`.
+          </li>
+          <li>
+Set the <code>proof</code> field of the credential to the augmented proof
+option document.
+          </li>
+        </ol>
+
+        <pre class="example nohighlight" title="Signed Credential"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/signedJCSECDSAP384.json" data-include-format="text"></pre>
+      </section>
+
+      <section>
+        <h3>Representation: ecdsa-jcs-2026 with curve P-521</h3>
+        <p>
+The signer needs to generate a private/public key pair with the private key used
+for signing and the public key made available for verification. The
+representation of the public key,
+and the representation of the private key, are shown below.
+        </p>
+        <pre class="example nohighlight" title="Private and Public keys for Signature"
+        data-include="TestVectors/p521KeyPair.json"
+        data-include-format="text">
+        </pre>
+
+        <p>
+Signing begins with a credential without an attached proof, which is converted
+to canonical form, which is then hashed, as shown in the following three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Credential without Proof" data-include="TestVectors/unsigned.json"
+        data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Credential without Proof" data-include="TestVectors/ecdsa-jcs-2026-p521/canonDocJCSECDSAP521.txt"
+        data-include-format="text"></pre>
+
+
+        <pre class="example nohighlight" title="Hash of Canonical Credential without Proof (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/docHashJCSECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>
+The next step is to take the proof options document, convert it to canonical form,
+and obtain its hash, as shown in the next three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Proof Options Document"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/proofConfigJCSECDSAP521.json" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Proof Options Document"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/proofCanonJCSECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Hash of Canonical Proof Options Document (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/proofHashJCSECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>
+Finally, we concatenate the hash of the proof options followed by the hash of the credential without proof, use the private key with the combined hash to
+compute the ECDSA signature, and then base-58-btc encode the signature.
+        </p>
+
+        <pre class="example nohighlight" title="Combine hashes of Proof Options and Credential (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/combinedHashJCSECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/sigHexJCSECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes base-58-btc"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/sigBTC58JCSECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>Assemble the signed credential with the following three steps:</p>
+        <ol>
+          <li>
+Add the <code>proofValue</code> field with the previously computed base-58-btc
+value to the proof options document.
+          </li>
+          <li>
+Set the proof options <code>@context</code> field to the value of the
+<var>unsecuredDocument.@context</var>, since `ecdsa-jcs-2026` sets
+|injectContext| to `true`.
+          </li>
+          <li>
+Set the <code>proof</code> field of the credential to the augmented proof
+option document.
+          </li>
+        </ol>
+
+        <pre class="example nohighlight" title="Signed Credential"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/signedJCSECDSAP521.json" data-include-format="text"></pre>
+      </section>
+
+      <section>
         <h3>Representation: ecdsa-sd-2023</h3>
         <p>
 To demonstrate selective disclosure features we break the test vectors into two
