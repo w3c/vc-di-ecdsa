@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/citizenship/v4rc1"
+  ],
+  "type": [
+    "VerifiableCredential",
+    "PermanentResidentCardCredential"
+  ],
+  "issuer": {
+    "id": "did:key:zDnaeTHxNEBZoKaEo6PdA83fq98ebiFvo3X273Ydu4YmV96rg",
+    "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2P4z/DiPwAG0ALnwgz64QAAAABJRU5ErkJggg=="
+  },
+  "validFrom": "2024-12-16T00:00:00Z",
+  "validUntil": "2025-12-16T23:59:59Z",
+  "credentialSubject": {
+    "type": [
+      "PermanentResident",
+      "Person"
+    ],
+    "birthCountry": "Arcadia"
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "ecdsa-sd-2026",
+    "created": "2026-12-07T18:00:00Z",
+    "verificationMethod": "did:key:z2J9gaZAJvdhWbBPaDzo7eD2kmKdPBFNC2nMddLw3EwKN8x1rgTyVeL8PhX1H9GUCHCWUTdyQuSD1NXa3R5NcTjrbdxtYK7j#z2J9gaZAJvdhWbBPaDzo7eD2kmKdPBFNC2nMddLw3EwKN8x1rgTyVeL8PhX1H9GUCHCWUTdyQuSD1NXa3R5NcTjrbdxtYK7j",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "u2V0BhViEAbP9r85T01z5QKyLUR4C50SlKrJiSkyJRcjrpmz-xfClMrNB2a9K_DcHMwGb6BlOGW_W_hLMIeJNi5TcufdR2YT6AS27OiRAZMbaqtqA7ne45_U3vRTEfeejIESeH09cxLZtQ8ZzfL3x02S7qAegxtDRV2plD-YCx0qBQIjKwpCUezRHWEWCJAIAb-B_hsX4PbtP_i1T5yt0kVG6DekXcZEAo54UyAa0XZUBOXwPc9IxReMvgTXx39Xsq0x-C4y30Xq6nqWKP02MPgqGWIQBbxPcuIQWBSBQElty1ALl6Dd-HXK2RP1uuve9n692XwUKHEo-_9-d44Jftc5j26XQzplx3Fq4IXCWpnrKZ7IO5koBAhgTeFswNS1fa5qZLouWsr2jqsogrddAy5zqcb8JyVPTSuN8VPizuIcTECpDBoY1f8yt1y-BaSA8WDK3p1p1IHdYhAFaCXWbWhXZ1fgv8LTLtF4sQzojZmQRQZvLivmaNBKfrho4N3eD5hJxotzVzPIe3luBdwSd3bua6bgErkHvMR4O7gBPnD3D8R6A9sxS-_lIzYo_IFYiZtzzPS93zK48kOU4TvlWUxefnCpp0FgvYWcIJWhSJmLspfQQwvCb2SB-fjzk-ViEAH9vBOgYrReCI3YrtBi6xnDiL-0bBDfJVgwl1U3HGxRNiwxzGq3wf87tFSmVxzwGbiLPBgz94Sm0-_V4VU1PmsEFAEXVhN8pz4qy97CyIP3d651VBMTRCpbj-8zw7Apjx3bpwARAqxCesKcCV-hW9S87SpQAoUiV83ehu2ZiZZpmeCSDWIQBkPAh6YiyHFlrBQ7YVXWHc-ZPkCgkYVS_8Abgv3V6a75DxMXWZ3jTwmpGRp1MaIOG5ZUhV57tU1InkBYBLRCVjPYABH9mDDHzNQz0svLiu6TA3cjmSQl9VqPn6hic7zuw2chuoiS79i5XrxohBdFx1byGeOm2Yh9s4zclfLsx5FYVe0dYhAGUIlMwym9ihP4aQ6waC5hz73RbxlOtVfay9Ov5SCvwLiohCdnU0vWp8gIprh2Pxz0YHfMqdSUPAmhNeXhxuyAuJgCqEtybYEl9nv5rH10Jd_QGRqrhW0dMPRwTXEQHHjHPTY4dEYmA4zppCwyeOE9Ixsmow7C8dnsqJrABPfApti58EFiEANNAxbSlX9u8OwAUkt3p8pvie5re9NxI9sCViTMzJp41WHDYF-PznKaYytC7u6PEzTFBW183bOptX_3jx9_C4iD1AGDZKyCHy5YW4QeJGs92l8FVaPavORrOSczJA9YhRrnZQ_LIZxWsd4mAONgHHSOXGpwxCxFur9g29QJJ-aQ-STKlogBYQPJObWKypQjvGYG6Q01xSnBhy3BCwlTFdmP10fyAYdJELo7tEr-5t426EM1C1YN1HShNUQhuHbpHlFyyLQ4ozmIBWEAQW7N098Gfs2Tv70cRS_uCjLXz7mn5fdnfl3J0TfH-LOacji-62hRUFYcMunSb9DisZ5_QmuXRB8MU7hA4oUuQhAABAgQ"
+  }
+}

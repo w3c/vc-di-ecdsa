@@ -1,0 +1,46 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/citizenship/v4rc1"
+  ],
+  "type": [
+    "VerifiableCredential",
+    "EmploymentAuthorizationDocumentCredential"
+  ],
+  "issuer": {
+    "id": "did:key:zDnaegE6RR3atJtHKwTRTWHsJ3kNHqFwv7n9YjTgmU7TyfU76",
+    "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NgUPr/HwADaAIhG61j/AAAAABJRU5ErkJggg=="
+  },
+  "credentialSubject": {
+    "type": [
+      "Person",
+      "EmployablePerson"
+    ],
+    "givenName": "JOHN",
+    "additionalName": "JACOB",
+    "familyName": "SMITH",
+    "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2Ng+M/wHwAEAQH/7yMK/gAAAABJRU5ErkJggg==",
+    "gender": "Male",
+    "residentSince": "2015-01-01",
+    "birthCountry": "Bahamas",
+    "birthDate": "1999-07-17",
+    "employmentAuthorizationDocument": {
+      "type": "EmploymentAuthorizationDocument",
+      "identifier": "83627465",
+      "lprCategory": "C09",
+      "lprNumber": "999-999-999"
+    }
+  },
+  "name": "Employment Authorization Document",
+  "description": "Example Employment Authorization Document.",
+  "validFrom": "2019-12-03T00:00:00Z",
+  "validUntil": "2029-12-03T00:00:00Z",
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "ecdsa-sd-2026",
+    "created": "2026-12-07T18:00:00Z",
+    "verificationMethod": "did:key:z2J9gaZAJvdhWbBPaDzo7eD2kmKdPBFNC2nMddLw3EwKN8x1rgTyVeL8PhX1H9GUCHCWUTdyQuSD1NXa3R5NcTjrbdxtYK7j#z2J9gaZAJvdhWbBPaDzo7eD2kmKdPBFNC2nMddLw3EwKN8x1rgTyVeL8PhX1H9GUCHCWUTdyQuSD1NXa3R5NcTjrbdxtYK7j",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "u2V0AhViEASBNKQpRiUXiwBN3qbolQBi_xmtAtTjOh-sjmt4Mm3x9VAVjZRKBuvOTAtRjI_iSVGb7Gb7WDzrcfi9LNXIOV44TAIj-E6uvXiswNhJSnDiQFdnmYMDn0hWcVjhBVNUFNy-THS23TxvT3yHoAt7ZK4qLNXd5HjvOP9zqLxf2IPQqHRUPWEWCJAIAb-B_hsX4PbtP_i1T5yt0kVG6DekXcZEAo54UyAa0XZUBOXwPc9IxReMvgTXx39Xsq0x-C4y30Xq6nqWKP02MPgpYQAARIjNEVWZ3iJmqu8zd7v8AESIzRFVmd4iZqrvM3e7_ABEiM0RVZneImaq7zN3u_wARIjNEVWZ3iJmqu8zd7v-UWIQAvAGlPy1s6b22FNYwdQcnSLnfnimYKLB0YMU0IwYwmv9f06sd-MmY1niZ7QFW5nHPsnOvUWAwaTWcQy8rAXR0hr4B6WfXe2kmHj_S9vsqs0qJuMhPjK0rE0sHCrzz7Pk-i60KP9h_04GOP1IjMQYKKPMTDfiIgJDB3lFPN0s8nxQYdMdYhACsS3lpShvPjSzrQ0AhGwmeUhp_xkg5-wFrvyXoB475xbJoLljqPzL6t0EIzQeV5Gm2tjTmvSA8rlhvy0LiPQ0k7gD698sc7o_rW8PzWa5ZP32VYw2tLbOW7mNgylXuGAyqvIB2rMJCMiZ30xVe5jJLI-d4e1hMGM4Z-f1NYqJ8BV393FiEAaw6bAqKSHGSyHfUejClBXxhse66Z_W3LeO2G87uPBdOVBd_5Y3W0q4NoTvoFP0f5kv-TTY_0kjHjm9vtubm0Y2KACD2frRKmpxJmmb26E0W0sDG61DXG_E43-39ezLCSzOQXR1IEGKfkIwgGzw7qBhCrv8vSzgDw740Y_Rwln0z9IghWIQBGfJwG-dwGBlwC5pXwmR167TMXrlMQC8R8v_mZ1_RLBw264wvaBLXtPE52ZL_ar60sRdNKSq6RqXV6SDqU_NhFGcA_rej8vY2fWKbONEWnDWPv5LvO_J5uVBnYRIXd1u5gOkSbxyj3qylyW--mWCFbUWEutsXaSbaygfrr5NpeMSbGzNYhAAd1_7C5VQrtVvPPpMQt1YsqVxmP0F5ExFvYBIsYgAWXk6w2IRlLXB7iWyFSenu4BSDWolKyvnNMa5vM7dJ-EgpfgE4hrAhBs2dTSmRt_am6i9ztIZsT-eBcZDroDiSbc6h_8vtOF2vBbPT5jaQ2IBs-xCPD5BA6sfgkLhpB0Z_6mODYViEATSwzH-mXzbGD9NurtULCB18Pmon5WDUfiJhFMYQ3zMWeXSKGue0QbxoXBSIKRZNyjAPKNkHSudendUoMI8RTlxKAI5lx1aKJGSxC17IJGHpZQYFrAMlxJiBSzzmTm3vSh-tracdyV2YUGnzbtsKF1GNh-hwR-yk9pI23DK-TweSJQRzWIQBNzaS6puXd3cJSdi9fqo9PdGnAFj5MNQGq56is6_obPoAF9nQUfSP5IEvn66Gqypedi3wR1ZVMtd3T5MkWhEF-aoB044PI55cMYlto70k5iHNYwXj0FAz7owxs1cWdHpk5bi-2oR_G6HrhvtwlzLpvaoN2-YBzJUVvBLD5oPpnhNp1BxYhAGWLWzZ65sBF2UyXShaAF5Dn4rO9DHI9ruZy2_KLUULGmXn813Lz_hZwxuXwQ63AwQGKm_JPnU2JMKnXalU0dyswwEBSrMUkdVfhsgzUA_KK7DvxpLhLtCcgWHHccs89TnrPxyDZnwhuniEBexa93mYC_6A_COH_Wqavf66bnGTlSD7TViEASXdYkE4nDaPz9VAHPCLxVPc-eJ3zihpGBG1gc8tKpJcALR9PC2RfW-Jh19jMniERqqeJXQS-b2WxyBTmHEEZfsIATc2Va8nkPdziy2ZTBAGcGyOf9G9PNqzhlsv_kyGz4ZKyvFE4P0oDQZxodbVLLW45EOqBkFC-fn5pLKqCQQALcJ_WIQBm8JaNKmUu4mCRm-vEihXKqWVFkPnOqk7epBFXjnk1H_nd5rsH68oyX-dp7I88s7bobVpm0gFMOX26GL_oraDSVoB9ARsgKB6xqTL-3h8bZ_pIeFkselCb49IB_PVANqcAVxjtjEvSQHEdfp_RIVylBmGIAb3OD0Ugwf-XoOU-iq0vnxYhAA0puc6aQqpROBNaoguIuutMKFzULLd52FBAt0nrdgObINv3wLWxKvG3V93uxHaO0ayAcv2KEAr94W-K-u_CK2kpQCvB5tlI5Oevz3mK5oQxmTgs9PVHld-HhQa8-LWg2xFG3BAumoP0X7md_nRUDqKTBHq7UJHC-SRGzGsUI1-RGnvrFiEAWnTq8EcOpcaihSjYkTFUHEiwlsszLgxwfd7x-H533j0htRW_6a2irJz4_TRepm_C3-F2w6tsHr6j_XDIxd_nqBvAAkf0IKS8zpNzoQke8chYN5LcNY_E_5Y4GxxwaXXgJ_hlAiK57SQofZw9ZZSWZT11JWP6MLTn9YH9HsKgWzRlr5jWIQA8n1jsccfYBKcYWhlP8zbPMnyxIJlRb_yqE1xw5uf8Sp1G_JDX7uAEb_UxAaAO5tmaa331bea9qe9nyCNqYBNBIIB-SwQrObEFQiktaPyY2pcg_wEtvfcLboV-6rOGj3qNbhRivjV8kMiUK12BFftnJxNov2_ZWAoPeW-t11kMFIA3hJYhAENR14gGp1ZAqIoNOodRVPaWIIJx1M6lD1-smYzDONsKaG4ujbpm3GP7tiMdsxtBn4yp3d07X3Xzuln5qb5BFCE4QGLEr6sV2j1loA2idk_p7DLXXtIW8b6oVDHKHWFAchLkD2ytBvvxBGcjA_VDVztvWUPoL0HXmQLxRBqb9DH2aUKjliEAe7IndoqaeIuJDbuGXqtr_IK_t6T_cgVZ_W8GSrKZJJFEdkKyqRSDEBTylUpMdQPyf99pBs4GLkq3CbvG01rfYJKALMQGuHg75HIu7KmH2sOtTthCuLA_myIga8KcKKpjGTffgo2y9jV7wdf5VPRgsXZ4Ni4ye8rxL9A7NOBR6yRAt_dWIQAIt9MQK9wa9jjnEmZ_RqS1rw7iGWZpd_eKa31WhznXtQEqE32-DpP3HArPibOu-sDsHuRhfUkYr5HKXc8jYu-2ZoBGuP5--a-K2fscpsP7pcm3jJ-sjaRdujBUgXz8Ewp_GZIKGtA9_dq5TyUqrMwXaqTlaqc_KmeD1RT11uhKdbeu7ZYhAFEqNbWWTHfLaZYv6eipuHwRXt153LgDUZf9IiKEKJq9BvDCCLctmhhkEL7BK7c6y-lg3H8Wx0DaqgD9_AWmqPa5QFyTqSo2vr2AK1A3uGyklRWa-ECdRqnskzbWA3oxvMWCO96ajyRRoviLXFXNdGUMvF5sx-DpVBMvVEqt-YCWqQnmFiEAG8J26yfBwtwnrsrX3OJHJX0rLb3304ny4o4BD1jE4WzzdaN_LNzmssjmIipHOigaxK8o7iN7MfwyDqxBEq3-gI9ARrwcMlaAdD4UFl2oy5zf-azCzEDGKsTXYJM4Yi1X9wXXzzWK-ODdUNskMT8rgdVDGbwQe14UWLyV-UN8jfO-2S0WIQALF87qOQF8FjE3uonWeN9chnHOda5N4yuueBZ6Hn_VpMwgjG43vkqpnGv9qAVargrHzjRlrTNTl5hcqUSX4OHPMUAk3UpqXwpUEZu82ByocMdwJxmH_shXl4-KM4qLAQkrzt7z_7pDuKmNm1UjQ1SNn3AhnEbPrlJuORmhCkQv3fQjC5YhAB0n2-XlDElj2bAUTuF7K9dk_o5fNkp6DIMk1e7kuzkup4LerXk9jksYG_r6FyDlYSHqkbWPNOQrfWvO7bhy8N4hAChYeLFwiNB7HRPsS1hc8LeCGhDSaoucD3eqrBBZ7pvY_4OJHSSYcJs_LRqhyohIAwHujiZsbErnUSjaqrh_gg14oFnL2lzc3Vlcg"
+  }
+}
