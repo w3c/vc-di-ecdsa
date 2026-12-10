@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/citizenship/v4rc1"
+  ],
+  "type": [
+    "VerifiableCredential",
+    "EmploymentAuthorizationDocumentCredential"
+  ],
+  "issuer": {
+    "id": "did:key:zDnaegE6RR3atJtHKwTRTWHsJ3kNHqFwv7n9YjTgmU7TyfU76",
+    "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NgUPr/HwADaAIhG61j/AAAAABJRU5ErkJggg=="
+  },
+  "validFrom": "2019-12-03T00:00:00Z",
+  "validUntil": "2029-12-03T00:00:00Z",
+  "credentialSubject": {
+    "type": [
+      "Person",
+      "EmployablePerson"
+    ],
+    "birthCountry": "Bahamas"
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "ecdsa-sd-2026",
+    "created": "2026-12-07T18:00:00Z",
+    "verificationMethod": "did:key:z2J9gaZAJvdhWbBPaDzo7eD2kmKdPBFNC2nMddLw3EwKN8x1rgTyVeL8PhX1H9GUCHCWUTdyQuSD1NXa3R5NcTjrbdxtYK7j#z2J9gaZAJvdhWbBPaDzo7eD2kmKdPBFNC2nMddLw3EwKN8x1rgTyVeL8PhX1H9GUCHCWUTdyQuSD1NXa3R5NcTjrbdxtYK7j",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "u2V0BhViEASBNKQpRiUXiwBN3qbolQBi_xmtAtTjOh-sjmt4Mm3x9VAVjZRKBuvOTAtRjI_iSVGb7Gb7WDzrcfi9LNXIOV44TAIj-E6uvXiswNhJSnDiQFdnmYMDn0hWcVjhBVNUFNy-THS23TxvT3yHoAt7ZK4qLNXd5HjvOP9zqLxf2IPQqHRUPWEWCJAIAb-B_hsX4PbtP_i1T5yt0kVG6DekXcZEAo54UyAa0XZUBOXwPc9IxReMvgTXx39Xsq0x-C4y30Xq6nqWKP02MPgqGWIQAvAGlPy1s6b22FNYwdQcnSLnfnimYKLB0YMU0IwYwmv9f06sd-MmY1niZ7QFW5nHPsnOvUWAwaTWcQy8rAXR0hr4B6WfXe2kmHj_S9vsqs0qJuMhPjK0rE0sHCrzz7Pk-i60KP9h_04GOP1IjMQYKKPMTDfiIgJDB3lFPN0s8nxQYdMdYhACsS3lpShvPjSzrQ0AhGwmeUhp_xkg5-wFrvyXoB475xbJoLljqPzL6t0EIzQeV5Gm2tjTmvSA8rlhvy0LiPQ0k7gD698sc7o_rW8PzWa5ZP32VYw2tLbOW7mNgylXuGAyqvIB2rMJCMiZ30xVe5jJLI-d4e1hMGM4Z-f1NYqJ8BV393FiEASXdYkE4nDaPz9VAHPCLxVPc-eJ3zihpGBG1gc8tKpJcALR9PC2RfW-Jh19jMniERqqeJXQS-b2WxyBTmHEEZfsIATc2Va8nkPdziy2ZTBAGcGyOf9G9PNqzhlsv_kyGz4ZKyvFE4P0oDQZxodbVLLW45EOqBkFC-fn5pLKqCQQALcJ_WIQAbwnbrJ8HC3Ceuytfc4kclfSstvffTifLijgEPWMThbPN1o38s3OayyOYiKkc6KBrEryjuI3sx_DIOrEESrf6Aj0BGvBwyVoB0PhQWXajLnN_5rMLMQMYqxNdgkzhiLVf3BdfPNYr44N1Q2yQxPyuB1UMZvBB7XhRYvJX5Q3yN877ZLRYhAAsXzuo5AXwWMTe6idZ431yGcc51rk3jK654Fnoef9WkzCCMbje-Sqmca_2oBVquCsfONGWtM1OXmFypRJfg4c8xQCTdSmpfClQRm7zYHKhwx3AnGYf-yFeXj4oziosBCSvO3vP_ukO4qY2bVSNDVI2fcCGcRs-uUm45GaEKRC_d9CMLliEAHSfb5eUMSWPZsBRO4Xsr12T-jl82SnoMgyTV7uS7OS6ngt6teT2OSxgb-voXIOVhIeqRtY805Ct9a87tuHLw3iEAKFh4sXCI0HsdE-xLWFzwt4IaENJqi5wPd6qsEFnum9j_g4kdJJhwmz8tGqHKiEgDAe6OJmxsSudRKNqquH-CDXiogBYQBBbs3T3wZ-zZO_vRxFL-4KMtfPuafl92d-XcnRN8f4s5pyOL7raFFQVhwy6dJv0OKxnn9Ca5dEHwxTuEDihS5ABWEDfq3Q4ZFMBa19oe8dGCYEdYD7YyEk6OdZ84zoODM-TYwTSRrF2w2bzbgdeZKPgyMPvJgOhwJGQog1T9SMad16PhAAEBQc"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "DataIntegrityProof",
+  "cryptosuite": "ecdsa-jcs-2026",
+  "created": "2026-12-07T18:00:00Z",
+  "verificationMethod": "did:key:z2J9gaZAJvdhWbBPaDzo7eD2kmKdPBFNC2nMddLw3EwKN8x1rgTyVeL8PhX1H9GUCHCWUTdyQuSD1NXa3R5NcTjrbdxtYK7j#z2J9gaZAJvdhWbBPaDzo7eD2kmKdPBFNC2nMddLw3EwKN8x1rgTyVeL8PhX1H9GUCHCWUTdyQuSD1NXa3R5NcTjrbdxtYK7j",
+  "proofPurpose": "assertionMethod",
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://www.w3.org/ns/credentials/examples/v2"
+  ]
+}

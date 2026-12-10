@@ -121,6 +121,10 @@
             date: "February 2023",
             publisher: "National Institute of Standards and Technology"
           },
+          MULTICODEC: {
+            title: "Multicodec",
+            href: "https://github.com/multiformats/multicodec/",
+          },
           "NIST-SP-800-57-Part-1": {
             title: "Recommendation for Key Management: Part 1 – General",
             authors: ["Elaine Barker"],
@@ -215,16 +219,17 @@ if that is not possible.
 This specification defines a cryptographic suite for the purpose of creating,
 and verifying proofs for ECDSA signatures in conformance with the
 Data Integrity [[VC-DATA-INTEGRITY]] specification. ECDSA signatures are
-specified in [[FIPS-186-5]] with elliptic curves P-256 and P-384 specified in
-[[NIST-SP-800-186]]. [[FIPS-186-5]] includes the <em>deterministic</em> ECDSA
-algorithm which is also specified in [[RFC6979]].
+specified in [[FIPS-186-5]] with elliptic curves P-256, P-384, and P-521
+specified in [[NIST-SP-800-186]]. [[FIPS-186-5]] includes the
+<em>deterministic</em> ECDSA algorithm which is also specified in [[RFC6979]].
       </p>
 
       <div class="note">
         <p>
-The elliptic curves P-256 and P-384 of [[NIST-SP-800-186]] are respectively referred
-to as <em>secp256r1</em> and <em>secp384r1</em> in [[SECG2]]. This notation is
-sometimes also used by ECDSA software libraries.
+The elliptic curves P-256, P-384, and P-521 of [[NIST-SP-800-186]] are
+respectively referred to as <em>secp256r1</em>, <em>secp384r1</em>, and
+<em>secp521r1</em> in [[SECG2]]. This notation is sometimes also used by ECDSA
+software libraries.
         </p>
         <p>
 Developers are cautioned to not confuse <em>secp256<b>r</b>1</em> terms with
@@ -238,10 +243,15 @@ choosing an ECDSA software library for their implementation.
       <p>
 This specification uses either the RDF Dataset Canonicalization Algorithm
 [[RDF-CANON]] or the JSON Canonicalization Scheme [[RFC8785]] to transform the
-input document into its canonical form. It uses one of two mechanisms to digest
-and sign: SHA-256 [[RFC6234]] as the message digest algorithm and ECDSA with
-Curve P-256 as the signature algorithm, or SHA-384 [[RFC6234]] as the message
-digest algorithm and ECDSA with Curve P-384 as the signature algorithm.
+input document into its canonical form. It uses one of three mechanisms to
+digest and sign: SHA-256 [[RFC6234]] as the message digest algorithm and ECDSA
+with Curve P-256 as the signature algorithm, SHA-384 [[RFC6234]] as the message
+digest algorithm and ECDSA with Curve P-384 as the signature algorithm, or
+SHA-512 [[RFC6234]] as the message digest algorithm and ECDSA with Curve P-521
+as the signature algorithm. The `ecdsa-rdfc-2019`, `ecdsa-jcs-2019`, and
+`ecdsa-sd-2023` cryptosuites support the P-256 and P-384 curves. The
+`ecdsa-2026`, `ecdsa-jcs-2026`, and `ecdsa-sd-2026` cryptosuites support only
+the P-384 and P-521 curves.
       </p>
 
       <section id="terminology">
@@ -313,24 +323,39 @@ suites defined in this specification.
 
           <p>
 The `publicKeyMultibase` property represents a Multibase-encoded Multikey
-expression of a P-256 or P-384 public key.
+expression of a P-256, P-384, or P-521 public key.
           </p>
 
           <p>
 The `publicKeyMultibase` value of the verification method MUST start with the
 base-58-btc prefix (`z`), as defined in the
 <a data-cite="CID#multibase-0">Multibase section</a> of
-[[[CID]]]. A Multibase-encoded ECDSA 256-bit public key value or
-an ECDSA 384-bit public key value follows, as defined in the
+[[[CID]]]. For the `ecdsa-rdfc-2019`, `ecdsa-jcs-2019`, and `ecdsa-sd-2023`
+cryptosuites, a Multibase-encoded ECDSA 256-bit public key value or an ECDSA
+384-bit public key value follows, as defined in the
 <a data-cite="CID#Multikey">Multikey section</a> of
-[[[CID]]]. Any other encoding MUST NOT be allowed.
+[[[CID]]]. For the `ecdsa-2026`, `ecdsa-jcs-2026`, and `ecdsa-sd-2026`
+cryptosuites, a Multibase-encoded ECDSA 384-bit public key value, as defined in
+the <a data-cite="CID#Multikey">Multikey section</a> of [[[CID]]], or an ECDSA
+521-bit public key value follows. The encoding of an ECDSA 521-bit public key
+MUST start with the two-byte prefix `0x8224` (the varint expression of
+`0x1202`, the `p521-pub` Multicodec value [[MULTICODEC]]), followed by the
+67-byte compressed public key data. The resulting 69-byte value MUST then be
+encoded using the base-58-btc alphabet, according to the
+<a data-cite="CID#multibase-0">Multibase section</a> of [[[CID]]], and then
+prepended with the base-58-btc Multibase header (`z`). Any other encoding MUST
+NOT be allowed.
           </p>
 
           <p class="advisement">
 Developers are advised to not accidentally publish a representation of a private
-key. Implementations of this specification will raise errors in the event of a
-Multicodec value other than `0x1200` or `0x1201` being used in a
-`publicKeyMultibase` value.
+key. Implementations of the `ecdsa-rdfc-2019`, `ecdsa-jcs-2019`, and
+`ecdsa-sd-2023` cryptosuites will raise errors in the event of a Multicodec
+value other than `0x1200` or `0x1201` being used in a `publicKeyMultibase`
+value. Implementations of the `ecdsa-2026`, `ecdsa-jcs-2026`, and
+`ecdsa-sd-2026` cryptosuites will raise errors in the event of a Multicodec
+value other than `0x1201` or `0x1202` being used in a `publicKeyMultibase`
+value.
           </p>
 
           <pre class="example nohighlight"
@@ -351,6 +376,17 @@ Multicodec value other than `0x1200` or `0x1201` being used in a
   "controller": "https://example.com/issuer/123",
   "publicKeyMultibase": "z82LkvCwHNreneWpsgPEbV3gu1C6NFJEBg4srfJ5gdxEsMGRJ
     Uz2sG9FE42shbn2xkZJh54"
+}
+          </pre>
+
+          <pre class="example nohighlight"
+            title="A P-521 public key encoded as a Multikey">
+{
+  "id": "https://example.com/issuer/123#key-0",
+  "type": "Multikey",
+  "controller": "https://example.com/issuer/123",
+  "publicKeyMultibase": "z2J9gaZAJvdhWbBPaDzo7eD2kmKdPBFNC2nMddLw3EwKN8x1rgTyV
+    eL8PhX1H9GUCHCWUTdyQuSD1NXa3R5NcTjrbdxtYK7j"
 }
           </pre>
 
@@ -391,18 +427,35 @@ Multicodec value other than `0x1200` or `0x1201` being used in a
 
           <p>
 The `secretKeyMultibase` property represents a Multibase-encoded Multikey
-expression of a P-256 or P-384 secret key (also sometimes referred to as a
-private key).
+expression of a P-256, P-384, or P-521 secret key (also sometimes referred to
+as a private key).
           </p>
 
           <p>
 The `secretKeyMultibase` value of the verification method MUST start with the
 base-58-btc prefix (`z`), as defined in the
 <a data-cite="CID#multibase-0">Multibase section</a> of
-[[[CID]]]. A Multibase-encoded ECDSA 256-bit secret key value or
-an ECDSA 384-bit secret key value follows, as defined in the
+[[[CID]]]. For the `ecdsa-rdfc-2019`, `ecdsa-jcs-2019`, and `ecdsa-sd-2023`
+cryptosuites, a Multibase-encoded ECDSA 256-bit secret key value or an ECDSA
+384-bit secret key value follows, as defined in the
 <a data-cite="CID#Multikey">Multikey section</a> of
-[[[CID]]]. Any other encoding MUST NOT be allowed.
+[[[CID]]]. For the `ecdsa-2026`, `ecdsa-jcs-2026`, and `ecdsa-sd-2026`
+cryptosuites, a Multibase-encoded ECDSA 384-bit secret key value, as defined in
+the <a data-cite="CID#Multikey">Multikey section</a> of [[[CID]]], or an ECDSA
+521-bit secret key value follows. The encoding of an ECDSA 521-bit secret key
+MUST start with the two-byte prefix `0x8826` (the varint expression of
+`0x1308`, the `p521-priv` Multicodec value [[MULTICODEC]]), followed by the
+66-byte secret key data. The resulting 68-byte value MUST then be encoded using
+the base-58-btc alphabet, according to the
+<a data-cite="CID#multibase-0">Multibase section</a> of [[[CID]]], and then
+prepended with the base-58-btc Multibase header (`z`). Any other encoding MUST
+NOT be allowed.
+          </p>
+
+          <p class="note">
+The <a data-cite="CID#Multikey">Multikey section</a> of [[[CID]]] does not
+define header values for P-521 keys. As permitted by that section, this
+specification defines the P-521 public and secret key header values above.
           </p>
 
 
@@ -437,7 +490,8 @@ The `type` property MUST be `DataIntegrityProof`.
           </p>
           <p>
 The `cryptosuite` property MUST be `ecdsa-rdfc-2019`,
-`ecdsa-jcs-2019`, or `ecdsa-sd-2023`.
+`ecdsa-jcs-2019`, `ecdsa-sd-2023`, `ecdsa-2026`, `ecdsa-jcs-2026`, or
+`ecdsa-sd-2026`.
           </p>
           <p>
 The value of the `proofValue` property is produced according to
@@ -499,7 +553,8 @@ When the RDF Dataset Canonicalization Algorithm (RDFC-1.0) [[RDF-CANON]] is use
 with ECDSA algorithms, the cryptographic hashing function used by RDFC-1.0 is
 chosen based on the size of the associated public key. For P-256 keys, the
 default hashing function, SHA-2 with 256 bits of output, MUST be used. For P-384
-keys, SHA-2 with 384-bits of output MUST be used, specified via the RDFC-1.0
+keys, SHA-2 with 384 bits of output MUST be used, and for P-521 keys, SHA-2 with
+512 bits of output MUST be used, each specified via the RDFC-1.0
 <a data-cite="RDF-CANON#dfn-hash-algorithm">implementation-specific parameter</a>.
       </p>
 
@@ -531,7 +586,8 @@ If |options|.|type| does not equal `DataIntegrityProof`, return |cryptosuite|.
           </li>
 
           <li>
-If |options|.|cryptosuite| is `ecdsa-rdfc-2019` or `ecdsa-jcs-2019` then:
+If |options|.|cryptosuite| is `ecdsa-rdfc-2019`, `ecdsa-jcs-2019`,
+`ecdsa-2026`, or `ecdsa-jcs-2026` then:
             <ol class="algorithm">
               <li>
 Set the values of the parameters `canonScheme`, `hashName`, `sigFunc`,
@@ -550,7 +606,7 @@ Set |cryptosuite|.|verifyProof| to the algorithm in Section
           </li>
 
           <li>
-If |options|.|cryptosuite| is `ecdsa-sd-2023` then:
+If |options|.|cryptosuite| is `ecdsa-sd-2023` or `ecdsa-sd-2026` then:
             <ol class="algorithm">
               <li>
 Set the values of the parameters `approach`, `hashName`, `sigFunc`, and
@@ -584,28 +640,54 @@ Return |cryptosuite|.
 The full disclosure ECDSA cryptosuites defined in this specification make use of 
 [[[VC-DATA-INTEGRITY-1.1#CryptosuiteCommonAlgorithms]]] from the 
 [[!VC-DATA-INTEGRITY-1.1]] specification. All ECDSA cryptosuites make use of the 
-Elliptic Curve Digital Signature Algorithm (ECDSA) [[FIPS-186-5]], and the 
-corresponding verification algorithm, using either the [[NIST-SP-800-186]] P-256 
-curve, or the P-384 curve.
+Elliptic Curve Digital Signature Algorithm (ECDSA) [[FIPS-186-5]], and the
+corresponding verification algorithm, using one of the [[NIST-SP-800-186]]
+P-256, P-384, or P-521 curves. The cryptographic hashing algorithm [[RFC6234]]
+used by a cryptosuite is determined by the curve of the signing key:
         </p>
+        <ul>
+          <li>
+The `ecdsa-rdfc-2019` and `ecdsa-jcs-2019` cryptosuites use either the P-256
+curve with the SHA-256 (SHA-2 with 256-bit output) hashing algorithm, or the
+P-384 curve with the SHA-384 (SHA-2 with 384-bit output) hashing algorithm.
+These correspond to a |hashName| parameter of `SHA-256` or `SHA-384`,
+respectively, for use in
+[[[VC-DATA-INTEGRITY-1.1#CryptosuiteCommonAlgorithms]]]. These cryptosuites do
+not support the P-521 curve.
+          </li>
+          <li>
+The `ecdsa-2026` and `ecdsa-jcs-2026` cryptosuites use either the P-384 curve
+with the SHA-384 (SHA-2 with 384-bit output) hashing algorithm, or the P-521
+curve with the SHA-512 (SHA-2 with 512-bit output) hashing algorithm. These
+correspond to a |hashName| parameter of `SHA-384` or `SHA-512`, respectively,
+for use in [[[VC-DATA-INTEGRITY-1.1#CryptosuiteCommonAlgorithms]]]. These
+cryptosuites do not support the P-256 curve.
+          </li>
+        </ul>
         <p>
-The ECDSA cryptosuites defined in this specification use either the
-SHA-256 cryptographic hashing algorithm [[RFC6234]] when the P-256 curve is
-used, or the SHA-384 hashing algorithm when the P-384 curve is
-used. These correspond to a |hashName| parameter of `SHA-256` or
-`SHA-384` for use in
-[[[VC-DATA-INTEGRITY-1.1#CryptosuiteCommonAlgorithms]]]. Furthermore all ECDSA
-cryptosuites use <a data-cite="CID#multibase-0">
+All ECDSA cryptosuites use <a data-cite="CID#multibase-0">
 base58-btc-encoded Multibase value</a> for their proof, hence |proofEncoding|
 parameter is set to `base58` in
 [[[VC-DATA-INTEGRITY-1.1#CryptosuiteCommonAlgorithms]]].
         </p>
 
         <p class="note">
-For the P-256 curve, the raw private key size is 32 bytes, the raw public key 
+For the P-256 curve, the raw private key size is 32 bytes, the raw public key
 size is 33 bytes, and the length of the raw signature is 64 bytes. For the P-384
 curve, the raw private key size is 48 bytes, the raw public key size is 49 bytes,
-and the length of the raw signature is 96 bytes.
+and the length of the raw signature is 96 bytes. For the P-521 curve, the raw
+private key size is 66 bytes, the raw public key size is 67 bytes, and the
+length of the raw signature is 132 bytes.
+        </p>
+        <p class="note">
+SHA-512 is used with the P-521 curve so that the hash function does not reduce
+the security strength of the signature algorithm. ECDSA with the P-521 curve is
+intended to provide approximately 256 bits of security strength
+[[NIST-SP-800-57-Part-1]]. When a hash function and a digital signature
+algorithm are used together, the security strength of the combination is
+determined by the weaker of the two [[NIST-SP-800-57-Part-1]]. SHA-384 provides
+192 bits of collision resistance and would therefore limit the combination to
+192 bits, while SHA-512 provides 256 bits of collision resistance.
         </p>
         <p>
 Supporting both Universal RDF Dataset Canonicalization Algorithm [[RDF-CANON]],
@@ -647,20 +729,46 @@ family of ECDSA cryptosuites given in [[[#ECDSASuiteTable]]].
               <td>Elliptic Curve Digital Signature Algorithm (ECDSA) [[FIPS-186-5]], P-384 curve</td>
               <td>SHA-384</td>
             </tr>
+            <tr>
+              <td>`ecdsa-2026`</td>
+              <td>RDFC</td>
+              <td>Elliptic Curve Digital Signature Algorithm (ECDSA) [[FIPS-186-5]], P-384 curve</td>
+              <td>SHA-384</td>
+            </tr>
+            <tr>
+              <td>`ecdsa-2026`</td>
+              <td>RDFC</td>
+              <td>Elliptic Curve Digital Signature Algorithm (ECDSA) [[FIPS-186-5]], P-521 curve</td>
+              <td>SHA-512</td>
+            </tr>
+            <tr>
+              <td>`ecdsa-jcs-2026`</td>
+              <td>JCS</td>
+              <td>Elliptic Curve Digital Signature Algorithm (ECDSA) [[FIPS-186-5]], P-384 curve</td>
+              <td>SHA-384</td>
+            </tr>
+            <tr>
+              <td>`ecdsa-jcs-2026`</td>
+              <td>JCS</td>
+              <td>Elliptic Curve Digital Signature Algorithm (ECDSA) [[FIPS-186-5]], P-521 curve</td>
+              <td>SHA-512</td>
+            </tr>
           </tbody>
         </table>
 
         <p>
-The `ecdsa-jcs-2019` cryptosuite sets the |injectContext| and |hoistContext|
-parameters of [[[VC-DATA-INTEGRITY-1.1#CryptosuiteCommonAlgorithms]]] to
-`true`. The `ecdsa-rdfc-2019` cryptosuite leaves both parameters at their
+The `ecdsa-jcs-2019` and `ecdsa-jcs-2026` cryptosuites set the |injectContext|
+and |hoistContext| parameters of
+[[[VC-DATA-INTEGRITY-1.1#CryptosuiteCommonAlgorithms]]] to `true`. The
+`ecdsa-rdfc-2019` and `ecdsa-2026` cryptosuites leave both parameters at their
 default value of `false`.
         </p>
 
         <p class="note">
-The choice of the P-256 or P-384 is made by the issuer, based on desired 
-security strength with P-256 commonly used. The verifier can tell which curve 
-was used (P-256 or P-384) by the length of the retrieved public key material.
+The choice of curve is made by the issuer, based on desired security strength.
+For the `ecdsa-rdfc-2019` and `ecdsa-jcs-2019` cryptosuites, P-256 is commonly
+used. The verifier can tell which curve was used (P-256, P-384, or P-521) by the
+Multicodec header and the length of the retrieved public key material.
         </p>
 
       </section>
@@ -675,14 +783,14 @@ signature scheme does not natively support it.  Two general <em>approaches</em>
 are defined (1) Signed Individual Claims ([=SIC=]) and (2) Salted Hash of Claims
 ([=SHoC=]). The size of the signature impacts the overall base and derived proof
 sizes as indicated in [[[VC-DATA-INTEGRITY-1.1#SDApproachTable]]]. For short
-signature sizes such as those produced by ECDSA algorithms the [=SIC=] approach 
+signature sizes such as those produced by ECDSA algorithms the [=SIC=] approach
 would be used.
         </p>
         <p>
 The selective disclosure cryptosuites defined in this specification are listed
-in  [[[#ECDSA-SD-SuiteTable]]]. Note that all selective disclosure cryptosuites
+in [[[#ECDSA-SD-SuiteTable]]]. Note that all selective disclosure cryptosuites
 utilize the advanced features of [[RDF-CANON]].
-        </p>        
+        </p>
         <table id="ECDSA-SD-SuiteTable" class="data numbered">
           <caption><em>Supported ECDSA Selective Disclosure Cryptosuites.</em> </caption>
           <thead>
@@ -706,6 +814,18 @@ utilize the advanced features of [[RDF-CANON]].
               <td>Elliptic Curve Digital Signature Algorithm (ECDSA) [[FIPS-186-5]], P-384 curve</td>
               <td>SHA-384</td>
             </tr>
+            <tr>
+              <td>`ecdsa-sd-2026`</td>
+              <td>[=SIC=]</td>
+              <td>Elliptic Curve Digital Signature Algorithm (ECDSA) [[FIPS-186-5]], P-384 curve</td>
+              <td>SHA-384</td>
+            </tr>
+            <tr>
+              <td>`ecdsa-sd-2026`</td>
+              <td>[=SIC=]</td>
+              <td>Elliptic Curve Digital Signature Algorithm (ECDSA) [[FIPS-186-5]], P-521 curve</td>
+              <td>SHA-512</td>
+            </tr>
           </tbody>
         </table>
         <p>
@@ -713,7 +833,46 @@ The hash given in [[[#ECDSA-SD-SuiteTable]]] for the curve of the issuer's key
 is the hash function used throughout the [[VC-DATA-INTEGRITY-1.1]] selective
 disclosure algorithms: for the proof and mandatory hashes, for the HMAC that
 randomizes blank node identifiers, and for RDF Dataset Canonicalization (see
-<a href="#canon-and-hash">the RDFC-1.0 hash selection</a> above).
+<a href="#canon-and-hash">the RDFC-1.0 hash selection</a> above). Per
+[[RFC2104]], the HMAC key length equals the hash output length: 32 bytes for
+SHA-256, 48 bytes for SHA-384, and 64 bytes for SHA-512.
+        </p>
+        <p>
+The `ecdsa-sd-2023` cryptosuite supports issuer keys on the P-256 and P-384
+curves. The `ecdsa-sd-2026` cryptosuite supports issuer keys on the P-384 and
+P-521 curves only; it does not support the P-256 curve. For both cryptosuites,
+the proof-scoped key pair generated during base proof creation MUST use the
+same curve as the issuer's key, and the signatures made with it MUST use the
+same hash function as given in [[[#ECDSA-SD-SuiteTable]]]. The proof-scoped
+public key is expressed as a Multikey as described in [[[#multikey]]].
+        </p>
+        <p>
+Both the `ecdsa-sd-2023` and `ecdsa-sd-2026` cryptosuites replace canonical
+blank node identifiers using the HMAC-based label map of
+[[[VC-DATA-INTEGRITY-1.1#createhmacidlabelmapfunction]]], in which each
+label is the character `u` followed by the base64url-no-pad encoding of the
+HMAC digest of the canonical identifier. Neither cryptosuite uses the shuffled
+label map of
+[[[VC-DATA-INTEGRITY-1.1#createshuffledidlabelmapfunction]]].
+        </p>
+        <p class="issue" title="Pending change to the Data Integrity label map selection">
+The selective disclosure algorithms of [[VC-DATA-INTEGRITY-1.1]] currently
+select the HMAC-based label map only when the cryptosuite is `ecdsa-sd-2023`,
+and the shuffled label map for all other cryptosuites. A change to
+[[VC-DATA-INTEGRITY-1.1]] is pending so that `ecdsa-sd-2026` also uses the
+HMAC-based label map, as specified above. This issue will be removed once that
+change is made.
+        </p>
+        <p class="note" title="Choice of blank node label map">
+A derived proof produced by an [=SIC=] cryptosuite contains the base signature,
+the proof-scoped public key, and the signatures of the disclosed claims, all of
+which are the same in every derived proof made from the same base proof. Such
+derived proofs are therefore linkable regardless of how blank nodes are
+labeled. The HMAC-based label map does not reveal the number of blank nodes in
+the original document, whereas the shuffled label map, whose labels are
+integers assigned by sorted order, can reveal a lower bound on that number.
+The shuffled label map is intended for approaches, such as BBS
+[[?VC-DI-BBS]], where unlinkability is a goal.
         </p>
 
       </section>
@@ -741,7 +900,7 @@ correct application of a digital signature to the document
         </li>
         <li>
 choice of an appropriate signature algorithm (ECDSA) and its parameters
-(P-256, P-384)
+(P-256, P-384, P-521)
         </li>
         <li>
 correct implementation and usage of the digital signature algorithm,
@@ -781,9 +940,14 @@ nor a new signature for an old message (except with negligible probability).
         <p>
 Per [[NIST-SP-800-57-Part-1]] in the absence of large scale quantum
 computers a <em>security strength</em> level of 128 bits requires a key size
-of approximately 256 bits while a security strength level of 192 bits requires
-a key size of 384 bits. [[NIST-SP-800-186]] recommendations includes curves
-P-256 and P-384 at these respective security strength levels.
+of approximately 256 bits, a security strength level of 192 bits requires
+a key size of 384 bits, and a security strength level of 256 bits requires a
+key size of at least 512 bits. [[NIST-SP-800-186]] recommendations includes
+curves P-256, P-384, and P-521 at these respective security strength levels.
+The `ecdsa-2026`, `ecdsa-jcs-2026`, and `ecdsa-sd-2026` cryptosuites support
+only the P-384 and P-521 curves, that is, security strengths of 192 bits and
+256 bits, and pair each curve with a hash function of matching strength
+(SHA-384 and SHA-512, respectively).
         </p>
       </section>
       <section class="informative">
@@ -1314,6 +1478,454 @@ option document.
         data-include="TestVectors/ecdsa-jcs-2019-p384/signedJCSECDSAP384.json" data-include-format="text"></pre>
       </section>
       <section>
+        <h3>Representation: ecdsa-2026, with curve P-384</h3>
+        <p>
+The signer needs to generate a private/public key pair with the private key used
+for signing and the public key made available for verification. The
+representation of the public key,
+and the representation of the private key, are shown below.
+        </p>
+        <pre class="example nohighlight" title="Private and Public keys for Signature"
+        data-include="TestVectors/p384KeyPair.json"
+        data-include-format="text">
+        </pre>
+
+        <p>
+Signing begins with a credential without an attached proof, which is converted
+to canonical form, and then hashed, as shown in the following three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Credential without Proof" data-include="TestVectors/unsigned.json"
+        data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Credential without Proof" data-include="TestVectors/ecdsa-2026-p384/canonDocECDSAP384.txt"
+        data-include-format="text"></pre>
+
+
+        <pre class="example nohighlight" title="Hash of Canonical Credential without Proof (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/docHashECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>
+The next step is to take the proof options document, convert it to canonical form,
+and obtain its hash, as shown in the next three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p384/proofConfigECDSAP384.json" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p384/proofCanonECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Hash of Canonical Proof Options Document (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/proofHashECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>
+Finally, we concatenate the hash of the proof options followed by the hash of the credential without proof, use the private key with the combined hash to
+compute the ECDSA signature, and then base-58-btc encode the signature.
+        </p>
+
+        <pre class="example nohighlight" title="Combine hashes of Proof Options and Credential (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/combinedHashECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/sigHexECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes base-58-btc"
+        data-include="TestVectors/ecdsa-2026-p384/sigBTC58ECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>Assemble the signed credential with the following two steps:</p>
+        <ol>
+          <li>
+Add the <code>proofValue</code> field with the previously computed base-58-btc
+value to the proof options document.
+          </li>
+          <li>
+Set the <code>proof</code> field of the credential to the augmented proof
+option document.
+          </li>
+        </ol>
+
+        <pre class="example nohighlight" title="Signed Credential"
+        data-include="TestVectors/ecdsa-2026-p384/signedECDSAP384.json" data-include-format="text"></pre>
+      </section>
+
+      <section>
+        <h3>Enhanced Example for Representation: ecdsa-2026, with curve P-384</h3>
+        <p>
+Here we again go through the steps of creating an `ecdsa-2026` with curve
+P-384 signed credential but with a more complicated input document. The
+representation of the public key,
+and the representation of the private key, are shown below.
+        </p>
+        <pre class="example nohighlight" title="Private and Public keys for Signature"
+        data-include="TestVectors/p384KeyPair.json"
+        data-include-format="text">
+        </pre>
+
+        <p>
+Signing begins with a credential without an attached proof, which is converted
+to canonical form, and then hashed, as shown in the following three examples.
+Because this credential contains several blank nodes, its canonical form
+depends on the hash function used by RDFC-1.0, which is SHA-384 for
+P-384 keys (see <a href="#canon-and-hash">the RDFC-1.0 hash selection</a>).
+        </p>
+
+        <pre class="example nohighlight" title="Employment Authorization Credential without Proof" data-include="TestVectors/employmentAuth.json"
+        data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Employment Authorization Credential without Proof" data-include="TestVectors/ecdsa-2026-p384/employ/canonDocECDSAP384.txt"
+        data-include-format="text"></pre>
+
+
+        <pre class="example nohighlight" title="Hash of Canonical Credential without Proof (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/employ/docHashECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>
+The next step is to take the proof options document, convert it to canonical form,
+and obtain its hash, as shown in the next three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p384/employ/proofConfigECDSAP384.json" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p384/employ/proofCanonECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Hash of Canonical Proof Options Document (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/employ/proofHashECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>
+Finally, we concatenate the hash of the proof options followed by the hash of the credential without proof, use the private key with the combined hash to
+compute the ECDSA signature, and then base-58-btc encode the signature.
+        </p>
+
+        <pre class="example nohighlight" title="Combine hashes of Proof Options and Credential (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/employ/combinedHashECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes (hex)"
+        data-include="TestVectors/ecdsa-2026-p384/employ/sigHexECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes base-58-btc"
+        data-include="TestVectors/ecdsa-2026-p384/employ/sigBTC58ECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>Assemble the signed credential with the following two steps:</p>
+        <ol>
+          <li>
+Add the <code>proofValue</code> field with the previously computed base-58-btc
+value to the proof options document.
+          </li>
+          <li>
+Set the <code>proof</code> field of the credential to the augmented proof
+option document.
+          </li>
+        </ol>
+
+        <pre class="example nohighlight" title="Signed Employment Authorization Credential"
+        data-include="TestVectors/ecdsa-2026-p384/employ/signedECDSAP384.json" data-include-format="text"></pre>
+      </section>
+
+      <section>
+        <h3>Representation: ecdsa-2026, with curve P-521</h3>
+        <p>
+The signer needs to generate a private/public key pair with the private key used
+for signing and the public key made available for verification. The
+representation of the public key,
+and the representation of the private key, are shown below.
+        </p>
+        <pre class="example nohighlight" title="Private and Public keys for Signature"
+        data-include="TestVectors/p521KeyPair.json"
+        data-include-format="text">
+        </pre>
+
+        <p>
+Signing begins with a credential without an attached proof, which is converted
+to canonical form, and then hashed, as shown in the following three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Credential without Proof" data-include="TestVectors/unsigned.json"
+        data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Credential without Proof" data-include="TestVectors/ecdsa-2026-p521/canonDocECDSAP521.txt"
+        data-include-format="text"></pre>
+
+
+        <pre class="example nohighlight" title="Hash of Canonical Credential without Proof (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/docHashECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>
+The next step is to take the proof options document, convert it to canonical form,
+and obtain its hash, as shown in the next three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p521/proofConfigECDSAP521.json" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p521/proofCanonECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Hash of Canonical Proof Options Document (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/proofHashECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>
+Finally, we concatenate the hash of the proof options followed by the hash of the credential without proof, use the private key with the combined hash to
+compute the ECDSA signature, and then base-58-btc encode the signature.
+        </p>
+
+        <pre class="example nohighlight" title="Combine hashes of Proof Options and Credential (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/combinedHashECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/sigHexECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes base-58-btc"
+        data-include="TestVectors/ecdsa-2026-p521/sigBTC58ECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>Assemble the signed credential with the following two steps:</p>
+        <ol>
+          <li>
+Add the <code>proofValue</code> field with the previously computed base-58-btc
+value to the proof options document.
+          </li>
+          <li>
+Set the <code>proof</code> field of the credential to the augmented proof
+option document.
+          </li>
+        </ol>
+
+        <pre class="example nohighlight" title="Signed Credential"
+        data-include="TestVectors/ecdsa-2026-p521/signedECDSAP521.json" data-include-format="text"></pre>
+      </section>
+
+      <section>
+        <h3>Enhanced Example for Representation: ecdsa-2026, with curve P-521</h3>
+        <p>
+Here we again go through the steps of creating an `ecdsa-2026` with curve
+P-521 signed credential but with a more complicated input document. The
+representation of the public key,
+and the representation of the private key, are shown below.
+        </p>
+        <pre class="example nohighlight" title="Private and Public keys for Signature"
+        data-include="TestVectors/p521KeyPair.json"
+        data-include-format="text">
+        </pre>
+
+        <p>
+Signing begins with a credential without an attached proof, which is converted
+to canonical form, and then hashed, as shown in the following three examples.
+Because this credential contains several blank nodes, its canonical form
+depends on the hash function used by RDFC-1.0, which is SHA-512 for
+P-521 keys (see <a href="#canon-and-hash">the RDFC-1.0 hash selection</a>).
+        </p>
+
+        <pre class="example nohighlight" title="Employment Authorization Credential without Proof" data-include="TestVectors/employmentAuth.json"
+        data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Employment Authorization Credential without Proof" data-include="TestVectors/ecdsa-2026-p521/employ/canonDocECDSAP521.txt"
+        data-include-format="text"></pre>
+
+
+        <pre class="example nohighlight" title="Hash of Canonical Credential without Proof (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/employ/docHashECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>
+The next step is to take the proof options document, convert it to canonical form,
+and obtain its hash, as shown in the next three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p521/employ/proofConfigECDSAP521.json" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Proof Options Document"
+        data-include="TestVectors/ecdsa-2026-p521/employ/proofCanonECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Hash of Canonical Proof Options Document (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/employ/proofHashECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>
+Finally, we concatenate the hash of the proof options followed by the hash of the credential without proof, use the private key with the combined hash to
+compute the ECDSA signature, and then base-58-btc encode the signature.
+        </p>
+
+        <pre class="example nohighlight" title="Combine hashes of Proof Options and Credential (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/employ/combinedHashECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes (hex)"
+        data-include="TestVectors/ecdsa-2026-p521/employ/sigHexECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes base-58-btc"
+        data-include="TestVectors/ecdsa-2026-p521/employ/sigBTC58ECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>Assemble the signed credential with the following two steps:</p>
+        <ol>
+          <li>
+Add the <code>proofValue</code> field with the previously computed base-58-btc
+value to the proof options document.
+          </li>
+          <li>
+Set the <code>proof</code> field of the credential to the augmented proof
+option document.
+          </li>
+        </ol>
+
+        <pre class="example nohighlight" title="Signed Employment Authorization Credential"
+        data-include="TestVectors/ecdsa-2026-p521/employ/signedECDSAP521.json" data-include-format="text"></pre>
+      </section>
+
+      <section>
+        <h3>Representation: ecdsa-jcs-2026 with curve P-384</h3>
+        <p>
+The signer needs to generate a private/public key pair with the private key used
+for signing and the public key made available for verification. The
+representation of the public key,
+and the representation of the private key, are shown below.
+        </p>
+        <pre class="example nohighlight" title="Private and Public keys for Signature"
+        data-include="TestVectors/p384KeyPair.json"
+        data-include-format="text">
+        </pre>
+
+        <p>
+Signing begins with a credential without an attached proof, which is converted
+to canonical form, which is then hashed, as shown in the following three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Credential without Proof" data-include="TestVectors/unsigned.json"
+        data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Credential without Proof" data-include="TestVectors/ecdsa-jcs-2026-p384/canonDocJCSECDSAP384.txt"
+        data-include-format="text"></pre>
+
+
+        <pre class="example nohighlight" title="Hash of Canonical Credential without Proof (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/docHashJCSECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>
+The next step is to take the proof options document, convert it to canonical form,
+and obtain its hash, as shown in the next three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Proof Options Document"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/proofConfigJCSECDSAP384.json" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Proof Options Document"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/proofCanonJCSECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Hash of Canonical Proof Options Document (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/proofHashJCSECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>
+Finally, we concatenate the hash of the proof options followed by the hash of the credential without proof, use the private key with the combined hash to
+compute the ECDSA signature, and then base-58-btc encode the signature.
+        </p>
+
+        <pre class="example nohighlight" title="Combine hashes of Proof Options and Credential (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/combinedHashJCSECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/sigHexJCSECDSAP384.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes base-58-btc"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/sigBTC58JCSECDSAP384.txt" data-include-format="text"></pre>
+
+        <p>Assemble the signed credential with the following three steps:</p>
+        <ol>
+          <li>
+Add the <code>proofValue</code> field with the previously computed base-58-btc
+value to the proof options document.
+          </li>
+          <li>
+Set the proof options <code>@context</code> field to the value of the
+<var>unsecuredDocument.@context</var>, since `ecdsa-jcs-2026` sets
+|injectContext| to `true`.
+          </li>
+          <li>
+Set the <code>proof</code> field of the credential to the augmented proof
+option document.
+          </li>
+        </ol>
+
+        <pre class="example nohighlight" title="Signed Credential"
+        data-include="TestVectors/ecdsa-jcs-2026-p384/signedJCSECDSAP384.json" data-include-format="text"></pre>
+      </section>
+
+      <section>
+        <h3>Representation: ecdsa-jcs-2026 with curve P-521</h3>
+        <p>
+The signer needs to generate a private/public key pair with the private key used
+for signing and the public key made available for verification. The
+representation of the public key,
+and the representation of the private key, are shown below.
+        </p>
+        <pre class="example nohighlight" title="Private and Public keys for Signature"
+        data-include="TestVectors/p521KeyPair.json"
+        data-include-format="text">
+        </pre>
+
+        <p>
+Signing begins with a credential without an attached proof, which is converted
+to canonical form, which is then hashed, as shown in the following three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Credential without Proof" data-include="TestVectors/unsigned.json"
+        data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Credential without Proof" data-include="TestVectors/ecdsa-jcs-2026-p521/canonDocJCSECDSAP521.txt"
+        data-include-format="text"></pre>
+
+
+        <pre class="example nohighlight" title="Hash of Canonical Credential without Proof (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/docHashJCSECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>
+The next step is to take the proof options document, convert it to canonical form,
+and obtain its hash, as shown in the next three examples.
+        </p>
+
+        <pre class="example nohighlight" title="Proof Options Document"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/proofConfigJCSECDSAP521.json" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Canonical Proof Options Document"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/proofCanonJCSECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Hash of Canonical Proof Options Document (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/proofHashJCSECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>
+Finally, we concatenate the hash of the proof options followed by the hash of the credential without proof, use the private key with the combined hash to
+compute the ECDSA signature, and then base-58-btc encode the signature.
+        </p>
+
+        <pre class="example nohighlight" title="Combine hashes of Proof Options and Credential (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/combinedHashJCSECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes (hex)"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/sigHexJCSECDSAP521.txt" data-include-format="text"></pre>
+
+        <pre class="example nohighlight" title="Signature of Combined Hashes base-58-btc"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/sigBTC58JCSECDSAP521.txt" data-include-format="text"></pre>
+
+        <p>Assemble the signed credential with the following three steps:</p>
+        <ol>
+          <li>
+Add the <code>proofValue</code> field with the previously computed base-58-btc
+value to the proof options document.
+          </li>
+          <li>
+Set the proof options <code>@context</code> field to the value of the
+<var>unsecuredDocument.@context</var>, since `ecdsa-jcs-2026` sets
+|injectContext| to `true`.
+          </li>
+          <li>
+Set the <code>proof</code> field of the credential to the augmented proof
+option document.
+          </li>
+        </ol>
+
+        <pre class="example nohighlight" title="Signed Credential"
+        data-include="TestVectors/ecdsa-jcs-2026-p521/signedJCSECDSAP521.json" data-include-format="text"></pre>
+      </section>
+
+      <section>
         <h3>Representation: ecdsa-sd-2023</h3>
         <p>
 To demonstrate selective disclosure features we break the test vectors into two
@@ -1511,7 +2123,7 @@ groups based on those that would be generated by the issuer (base proof) and
 those that would be generated by the holder (derived proof).
         </p>
         <section>
-          <h4>Base Proof</h4>
+          <h4 id="sd-2023-prc-base-proof">Base Proof</h4>
           <p>
 In order to add a selective disclosure base proof to a document the issuer needs
 the following cryptographic key material:
@@ -1622,7 +2234,7 @@ used in the signed base document shown below.
           <p>
 In order to create a derived proof a holder starts with a signed document
 containing a base proof. The base document we will use for these test vectors is
-the final example from Section [[[#base-proof]]] above. The first
+the final example from Section [[[#sd-2023-prc-base-proof]]] above. The first
 step is to run the algorithm of [[[VC-DATA-INTEGRITY-1.1#ParseBase-SIC]]] to
 recover `baseSignature`, `publicKey`, `hmacKey`, `signatures`, and
 `mandatoryPointers` as shown below.
@@ -1689,6 +2301,782 @@ Finally using the disclosure data above with the algorithm of Section
 document shown below.
           </p>
           <pre class="example nohighlight" title="Signed Derived Document" data-include="TestVectors/ecdsa-sd-2023/prc/derivedRevealDocument.json"
+      data-include-format="text"></pre>
+        </section>
+      </section>
+
+      <section>
+        <h3>Representation: ecdsa-sd-2026, with curve P-384</h3>
+        <p>
+To demonstrate selective disclosure features we break the test vectors into two
+groups based on those that would be generated by the issuer (base proof) and
+those that would be generated by the holder (derived proof).
+        </p>
+        <section>
+          <h4 id="sd-2026-p384-employ-base-proof">Base Proof</h4>
+          <p>
+In order to add a selective disclosure base proof to a document the issuer needs
+the following cryptographic key material:
+          </p>
+          <ol>
+            <li>
+The issuer's private/public key pair, i.e., the key pair corresponding to the
+verification method that will be part of the proof.
+            </li>
+            <li>
+A per proof private/public key pair created by the issuer just for this proof.
+This is an ephemeral, single use key pair where the private key is not kept
+after the proof has been generated.
+            </li>
+            <li>
+An HMAC key. This used to randomize the order of the blank node ids to avoid
+potential information leakage from the blank node id ordering. This is used only
+once and is shared between issuer and holder. The HMAC in this case is
+functioning as a pseudorandom function (PRF).
+            </li>
+          </ol>
+          <p>
+The key material used for generating the add base proof test vectors is shown
+below. Multibase representation is used for the P-384 key pairs and the HMAC key
+is given as a hexadecimal string. The per proof key pair uses the same curve
+as the issuer's key pair, and the HMAC key is 48 bytes long, the output length
+of SHA-384.
+          </p>
+          <pre class="example nohighlight" title="Private and Public keys for Signature"
+          data-include="TestVectors/ecdsa-sd-2026-p384/SDKeyMaterial.json"
+          data-include-format="text">
+          </pre>
+          <p>
+In our scenario a person will be issued an employment authorization document as
+shown below.
+          </p>
+          <pre class="example nohighlight" title="Credential without Proof" data-include="TestVectors/employmentAuth.json"
+          data-include-format="text"></pre>
+          <p>
+The mandatory information as specified by the issuer is specified via an array
+of JSON pointers as shown below.
+          </p>
+          <pre class="example nohighlight" title="Mandatory Pointers" data-include="TestVectors/employMandatory.json"
+          data-include-format="text"></pre>
+          <p>
+The result of applying the above JSON pointers to the employment authorization
+document is shown below.
+          </p>
+          <pre class="example nohighlight" title="JSON Pointers and Values" data-include="TestVectors/ecdsa-sd-2026-p384/employ/addPointerValues.json"
+          data-include-format="text"></pre>
+          <p>
+Transformation of the unsigned document begins with canonicalizing the document
+as shown below, using RDFC-1.0 with SHA-384 as its hash function (see
+<a href="#canon-and-hash">the RDFC-1.0 hash selection</a>).
+          </p>
+          <pre class="example nohighlight" title="Canonical Document" data-include="TestVectors/ecdsa-sd-2026-p384/employ/addBaseDocCanon.json"
+          data-include-format="text"></pre>
+          <p>
+To prevent possible information leakage from the ordering of the blank node ids
+these are processed through a PRF, i.e., the HMAC to give the canonized HMAC
+document shown below. This represents an ordered list of statements that will be
+subject to mandatory and selective disclosure, i.e., it is from this list that
+statements are grouped.
+          </p>
+          <pre class="example nohighlight" title="Canonical HMAC Document" data-include="TestVectors/ecdsa-sd-2026-p384/employ/addBaseDocHMACCanon.json"
+          data-include-format="text"></pre>
+          <p>
+The above canonical document gets grouped in to mandatory and non-mandatory
+statements. The final output of the selective disclosure transformation process
+is shown below. Each statement is now grouped as mandatory and non-mandatory and
+its index in the previous list of statements is remembered.
+          </p>
+          <pre class="example nohighlight" title="Add Base Transformation" data-include="TestVectors/ecdsa-sd-2026-p384/employ/addBaseTransform.json"
+          data-include-format="text"></pre>
+          <p>
+The next step is to create the base proof configuration and canonicalize it.
+This is shown in the following two examples.
+          </p>
+          <pre class="example nohighlight" title="Base Proof Configuration" data-include="TestVectors/ecdsa-sd-2026-p384/employ/addProofConfig.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="Canonical Base Proof Configuration" data-include="TestVectors/ecdsa-sd-2026-p384/employ/addProofConfigCanon.txt"
+          data-include-format="text"></pre>
+          <p>
+In the hashing step we compute the SHA-384 hash of the canonicalized proof
+options to produce the `proofHash` and we compute the SHA-384 hash of the join of
+all the mandatory nquads to produce the `mandatoryHash`. These are shown below
+in hexadecimal format.
+          </p>
+          <pre class="example nohighlight" title="Add Base Hashes" data-include="TestVectors/ecdsa-sd-2026-p384/employ/addHashData.json"
+          data-include-format="text"></pre>
+          <p>
+We compute the `baseSignature` over the concatenation of the `proofHash`,
+`proofPublicKey`, and `mandatoryHash` using the issuer's long term `privateKey`.
+We compute the `signatures` array by signing each non-mandatory nquad using the
+per `proofPrivateKey`. These signatures, the `proofPublicKey`, and
+`mandatoryPointers` which are fed to the final serialization step are
+shown below.
+          </p>
+          <pre class="example nohighlight" title="Add Base Signing" data-include="TestVectors/ecdsa-sd-2026-p384/employ/addRawBaseSignatureInfo.json"
+          data-include-format="text"></pre>
+          <p>
+Finally, the values above are run through the algorithm of
+[[[VC-DATA-INTEGRITY-1.1#SerializeBase-SIC]]] to produce the `proofValue` which is
+used in the signed base document shown below.
+          </p>
+          <pre class="example nohighlight" title="Signed Base Document" data-include="TestVectors/ecdsa-sd-2026-p384/employ/addSignedSDBase.json"
+          data-include-format="text"></pre>
+        </section>
+        <section>
+          <h4>Derived Proof</h4>
+          <p>
+In order to create a derived proof a holder starts with a signed document
+containing a base proof. The base document we will use for these test vectors is
+the final example from Section [[[#sd-2026-p384-employ-base-proof]]] above. The first
+step is to run the algorithm of [[[VC-DATA-INTEGRITY-1.1#ParseBase-SIC]]] to
+recover `baseSignature`, `publicKey`, `hmacKey`, `signatures`, and
+`mandatoryPointers` as shown below.
+          </p>
+          <pre class="example nohighlight" title="Recovered Base Signature Data" data-include="TestVectors/ecdsa-sd-2026-p384/employ/derivedRecoveredBaseData.json"
+          data-include-format="text"></pre>
+          <p>
+Next, the holder needs to indicate what, if anything else, they wish to reveal
+to the verifiers by specifying JSON pointers for selective disclosure.
+          </p>
+          <pre class="example nohighlight" title="Selective Disclosure Pointers" data-include="TestVectors/employSelective.json"
+          data-include-format="text"></pre>
+          <p>
+To produce the `revealDocument`, i.e., the unsigned document that will
+eventually be signed and sent to the verifier, we append the selective pointers
+to the mandatory pointers and input these combined pointers along with the
+document without proof to the algorithm of [[[VC-DATA-INTEGRITY-1.1#selectjsonld]]]
+to give the result shown below.
+          </p>
+          <pre class="example nohighlight" title="Unsigned Reveal Document" data-include="TestVectors/ecdsa-sd-2026-p384/employ/derivedUnsignedReveal.json"
+          data-include-format="text"></pre>
+          <p>
+Now that we know what the revealed document looks like, we need to furnish
+appropriately updated information to the verifier on which statements are
+mandatory, the signatures for the selected non-mandatory statements, and the
+mapping between canonical blank node ids for the reveal document and a subset of
+the HMAC blank node ids. The algorithm of
+[[[VC-DATA-INTEGRITY-1.1#CreateDisclosureData]]] computes this information. It
+groups the statements of the original document into mandatory, selective, and
+combined (mandatory plus selective) groups, and from these groups computes two
+lists of indexes:
+          </p>
+          <ul>
+            <li>
+`mandatoryIndexes`: the position of each mandatory statement among the
+statements of the reveal document. The verifier uses these to aggregate and
+hash the mandatory statements.
+            </li>
+            <li>
+`selectiveIndexes`: the position of each selectively disclosed, non-mandatory
+statement among the non-mandatory statements of the original document, that is,
+among the statements that were individually signed in the base proof.
+            </li>
+          </ul>
+          <p>
+The holder uses the `selectiveIndexes` to pick the signatures of the disclosed
+non-mandatory statements out of the original `signatures` list, as done in
+[[[VC-DATA-INTEGRITY-1.1#SerializeDerived-SIC]]]. The selective indexes (shown
+as `adjSignatureIndexes`) and the resulting filtered signatures are shown below.
+          </p>
+          <pre class="example nohighlight" title="Filtered Signatures" data-include="TestVectors/ecdsa-sd-2026-p384/employ/derivedAdjSignatures.json"
+          data-include-format="text"></pre>
+          <p>
+The last important piece of disclosure data is a mapping of canonical blank node
+ids to HMAC based ids, the `labelMap`, computed according to
+[[[VC-DATA-INTEGRITY-1.1#CreateDisclosureData]]]. This is shown below along with
+the rest of the disclosure data minus the reveal document.
+          </p>
+          <pre class="example nohighlight" title="Disclosure Data" data-include="TestVectors/ecdsa-sd-2026-p384/employ/derivedDisclosureData.json"
+          data-include-format="text"></pre>
+          <p>
+Finally using the disclosure data above with the algorithm of Section
+[[[VC-DATA-INTEGRITY-1.1#SerializeDerived-SIC]]] we obtain the signed derived (reveal)
+document shown below.
+          </p>
+          <pre class="example nohighlight" title="Signed Derived Document" data-include="TestVectors/ecdsa-sd-2026-p384/employ/derivedRevealDocument.json"
+          data-include-format="text"></pre>
+        </section>
+      </section>
+
+      <section>
+        <h3>Additional Example for Representation: ecdsa-sd-2026, with curve P-384</h3>
+        <p>
+Here we provide an additional example of basic `ecdsa-sd-2026` processing
+with curve P-384.
+To demonstrate selective disclosure features we break the test vectors into two
+groups based on those that would be generated by the issuer (base proof) and
+those that would be generated by the holder (derived proof).
+        </p>
+        <section>
+          <h4 id="sd-2026-p384-prc-base-proof">Base Proof</h4>
+          <p>
+In order to add a selective disclosure base proof to a document the issuer needs
+the following cryptographic key material:
+          </p>
+          <ol>
+            <li>
+The issuer's private/public key pair, i.e., the key pair corresponding to the
+verification method that will be part of the proof.
+            </li>
+            <li>
+A per proof private/public key pair created by the issuer just for this proof.
+This is an ephemeral, single use key pair where the private key is not kept
+after the proof has been generated.
+            </li>
+            <li>
+An HMAC key. This used to randomize the order of the blank node ids to avoid
+potential information leakage from the blank node id ordering. This is used only
+once and is shared between issuer and holder. The HMAC in this case is
+functioning as a pseudorandom function (PRF).
+            </li>
+          </ol>
+          <p>
+The key material used for generating the add base proof test vectors is shown
+below. Multibase representation is used for the P-384 key pairs and the HMAC key
+is given as a hexadecimal string. The per proof key pair uses the same curve
+as the issuer's key pair, and the HMAC key is 48 bytes long, the output length
+of SHA-384.
+          </p>
+          <pre class="example nohighlight" title="Private and Public keys for Signature"
+      data-include="TestVectors/ecdsa-sd-2026-p384/SDKeyMaterial.json"
+      data-include-format="text">
+          </pre>
+          <p>
+In our scenario a person will be issued a permanent resident credential as
+shown below.
+          </p>
+          <pre class="example nohighlight" title="Credential without Proof" data-include="TestVectors/prCredUnsigned.json"
+      data-include-format="text"></pre>
+          <p>
+The mandatory information as specified by the issuer is specified via an array
+of JSON pointers as shown below.
+          </p>
+          <pre class="example nohighlight" title="Mandatory Pointers" data-include="TestVectors/prCredMandatory.json"
+      data-include-format="text"></pre>
+          <p>
+The result of applying the above JSON pointers to the permanent resident
+credential is shown below.
+          </p>
+          <pre class="example nohighlight" title="JSON Pointers and Values" data-include="TestVectors/ecdsa-sd-2026-p384/prc/addPointerValues.json"
+      data-include-format="text"></pre>
+          <p>
+Transformation of the unsigned document begins with canonicalizing the document
+as shown below, using RDFC-1.0 with SHA-384 as its hash function (see
+<a href="#canon-and-hash">the RDFC-1.0 hash selection</a>).
+          </p>
+          <pre class="example nohighlight" title="Canonical Document" data-include="TestVectors/ecdsa-sd-2026-p384/prc/addBaseDocCanon.json"
+      data-include-format="text"></pre>
+          <p>
+To prevent possible information leakage from the ordering of the blank node ids
+these are processed through a PRF, i.e., the HMAC to give the canonized HMAC
+document shown below. This represents an ordered list of statements that will be
+subject to mandatory and selective disclosure, i.e., it is from this list that
+statements are grouped.
+          </p>
+          <pre class="example nohighlight" title="Canonical HMAC Document" data-include="TestVectors/ecdsa-sd-2026-p384/prc/addBaseDocHMACCanon.json"
+      data-include-format="text"></pre>
+          <p>
+The above canonical document gets grouped in to mandatory and non-mandatory
+statements. The final output of the selective disclosure transformation process
+is shown below. Each statement is now grouped as mandatory and non-mandatory and
+its index in the previous list of statements is remembered.
+          </p>
+          <pre class="example nohighlight" title="Add Base Transformation" data-include="TestVectors/ecdsa-sd-2026-p384/prc/addBaseTransform.json"
+      data-include-format="text"></pre>
+          <p>
+The next step is to create the base proof configuration and canonicalize it.
+This is shown in the following two examples.
+          </p>
+          <pre class="example nohighlight" title="Base Proof Configuration" data-include="TestVectors/ecdsa-sd-2026-p384/prc/addProofConfig.json"
+      data-include-format="text"></pre>
+          <pre class="example nohighlight" title="Canonical Base Proof Configuration" data-include="TestVectors/ecdsa-sd-2026-p384/prc/addProofConfigCanon.txt"
+      data-include-format="text"></pre>
+          <p>
+In the hashing step we compute the SHA-384 hash of the canonicalized proof
+options to produce the `proofHash` and we compute the SHA-384 hash of the join of
+all the mandatory nquads to produce the `mandatoryHash`. These are shown below
+in hexadecimal format.
+          </p>
+          <pre class="example nohighlight" title="Add Base Hashes" data-include="TestVectors/ecdsa-sd-2026-p384/prc/addHashData.json"
+      data-include-format="text"></pre>
+          <p>
+We compute the `baseSignature` over the concatenation of the `proofHash`,
+`proofPublicKey`, and `mandatoryHash` using the issuer's long term `privateKey`.
+We compute the `signatures` array by signing each non-mandatory nquad using the
+per `proofPrivateKey`. These signatures, the `proofPublicKey`, and
+`mandatoryPointers` which are fed to the final serialization step are
+shown below.
+          </p>
+          <pre class="example nohighlight" title="Add Base Signing" data-include="TestVectors/ecdsa-sd-2026-p384/prc/addRawBaseSignatureInfo.json"
+      data-include-format="text"></pre>
+          <p>
+Finally, the values above are run through the algorithm of Section
+[[[VC-DATA-INTEGRITY-1.1#SerializeBase-SIC]]] to produce the `proofValue` which is
+used in the signed base document shown below.
+          </p>
+          <pre class="example nohighlight" title="Signed Base Document" data-include="TestVectors/ecdsa-sd-2026-p384/prc/addSignedSDBase.json"
+      data-include-format="text"></pre>
+        </section>
+        <section>
+          <h4>Derived Proof</h4>
+          <p>
+In order to create a derived proof a holder starts with a signed document
+containing a base proof. The base document we will use for these test vectors is
+the final example from Section [[[#sd-2026-p384-prc-base-proof]]] above. The first
+step is to run the algorithm of [[[VC-DATA-INTEGRITY-1.1#ParseBase-SIC]]] to
+recover `baseSignature`, `publicKey`, `hmacKey`, `signatures`, and
+`mandatoryPointers` as shown below.
+          </p>
+          <pre class="example nohighlight" title="Recovered Base Signature Data" data-include="TestVectors/ecdsa-sd-2026-p384/prc/derivedRecoveredBaseData.json"
+      data-include-format="text"></pre>
+          <p>
+Next, the holder needs to indicate what, if anything else, they wish to reveal
+to the verifiers by specifying JSON pointers for selective disclosure.
+          </p>
+          <pre class="example nohighlight" title="Selective Disclosure Pointers" data-include="TestVectors/prCredSelective.json"
+      data-include-format="text"></pre>
+          <p>
+To produce the `revealDocument`, i.e., the unsigned document that will
+eventually be signed and sent to the verifier, we append the selective pointers
+to the mandatory pointers and input these combined pointers along with the
+document without proof to the algorithm of [[[VC-DATA-INTEGRITY-1.1#selectjsonld]]]
+to give the result shown below.
+          </p>
+          <pre class="example nohighlight" title="Unsigned Reveal Document" data-include="TestVectors/ecdsa-sd-2026-p384/prc/derivedUnsignedReveal.json"
+      data-include-format="text"></pre>
+          <p>
+Now that we know what the revealed document looks like, we need to furnish
+appropriately updated information to the verifier on which statements are
+mandatory, the signatures for the selected non-mandatory statements, and the
+mapping between canonical blank node ids for the reveal document and a subset of
+the HMAC blank node ids. The algorithm of
+[[[VC-DATA-INTEGRITY-1.1#CreateDisclosureData]]] computes this information. It
+groups the statements of the original document into mandatory, selective, and
+combined (mandatory plus selective) groups, and from these groups computes two
+lists of indexes:
+          </p>
+          <ul>
+            <li>
+`mandatoryIndexes`: the position of each mandatory statement among the
+statements of the reveal document. The verifier uses these to aggregate and
+hash the mandatory statements.
+            </li>
+            <li>
+`selectiveIndexes`: the position of each selectively disclosed, non-mandatory
+statement among the non-mandatory statements of the original document, that is,
+among the statements that were individually signed in the base proof.
+            </li>
+          </ul>
+          <p>
+The holder uses the `selectiveIndexes` to pick the signatures of the disclosed
+non-mandatory statements out of the original `signatures` list, as done in
+[[[VC-DATA-INTEGRITY-1.1#SerializeDerived-SIC]]]. The selective indexes (shown
+as `adjSignatureIndexes`) and the resulting filtered signatures are shown below.
+          </p>
+          <pre class="example nohighlight" title="Filtered Signatures" data-include="TestVectors/ecdsa-sd-2026-p384/prc/derivedAdjSignatures.json"
+      data-include-format="text"></pre>
+          <p>
+The last important piece of disclosure data is a mapping of canonical blank node
+ids to HMAC based ids, the `labelMap`, computed according to Section
+[[[VC-DATA-INTEGRITY-1.1#CreateDisclosureData]]]. This is shown below along with
+the rest of the disclosure data minus the reveal document.
+          </p>
+          <pre class="example nohighlight" title="Disclosure Data" data-include="TestVectors/ecdsa-sd-2026-p384/prc/derivedDisclosureData.json"
+      data-include-format="text"></pre>
+          <p>
+Finally using the disclosure data above with the algorithm of Section
+[[[VC-DATA-INTEGRITY-1.1#SerializeDerived-SIC]]] we obtain the signed derived (reveal)
+document shown below.
+          </p>
+          <pre class="example nohighlight" title="Signed Derived Document" data-include="TestVectors/ecdsa-sd-2026-p384/prc/derivedRevealDocument.json"
+      data-include-format="text"></pre>
+        </section>
+      </section>
+
+      <section>
+        <h3>Representation: ecdsa-sd-2026, with curve P-521</h3>
+        <p>
+To demonstrate selective disclosure features we break the test vectors into two
+groups based on those that would be generated by the issuer (base proof) and
+those that would be generated by the holder (derived proof).
+        </p>
+        <section>
+          <h4 id="sd-2026-p521-employ-base-proof">Base Proof</h4>
+          <p>
+In order to add a selective disclosure base proof to a document the issuer needs
+the following cryptographic key material:
+          </p>
+          <ol>
+            <li>
+The issuer's private/public key pair, i.e., the key pair corresponding to the
+verification method that will be part of the proof.
+            </li>
+            <li>
+A per proof private/public key pair created by the issuer just for this proof.
+This is an ephemeral, single use key pair where the private key is not kept
+after the proof has been generated.
+            </li>
+            <li>
+An HMAC key. This used to randomize the order of the blank node ids to avoid
+potential information leakage from the blank node id ordering. This is used only
+once and is shared between issuer and holder. The HMAC in this case is
+functioning as a pseudorandom function (PRF).
+            </li>
+          </ol>
+          <p>
+The key material used for generating the add base proof test vectors is shown
+below. Multibase representation is used for the P-521 key pairs and the HMAC key
+is given as a hexadecimal string. The per proof key pair uses the same curve
+as the issuer's key pair, and the HMAC key is 64 bytes long, the output length
+of SHA-512.
+          </p>
+          <pre class="example nohighlight" title="Private and Public keys for Signature"
+          data-include="TestVectors/ecdsa-sd-2026-p521/SDKeyMaterial.json"
+          data-include-format="text">
+          </pre>
+          <p>
+In our scenario a person will be issued an employment authorization document as
+shown below.
+          </p>
+          <pre class="example nohighlight" title="Credential without Proof" data-include="TestVectors/employmentAuth.json"
+          data-include-format="text"></pre>
+          <p>
+The mandatory information as specified by the issuer is specified via an array
+of JSON pointers as shown below.
+          </p>
+          <pre class="example nohighlight" title="Mandatory Pointers" data-include="TestVectors/employMandatory.json"
+          data-include-format="text"></pre>
+          <p>
+The result of applying the above JSON pointers to the employment authorization
+document is shown below.
+          </p>
+          <pre class="example nohighlight" title="JSON Pointers and Values" data-include="TestVectors/ecdsa-sd-2026-p521/employ/addPointerValues.json"
+          data-include-format="text"></pre>
+          <p>
+Transformation of the unsigned document begins with canonicalizing the document
+as shown below, using RDFC-1.0 with SHA-512 as its hash function (see
+<a href="#canon-and-hash">the RDFC-1.0 hash selection</a>).
+          </p>
+          <pre class="example nohighlight" title="Canonical Document" data-include="TestVectors/ecdsa-sd-2026-p521/employ/addBaseDocCanon.json"
+          data-include-format="text"></pre>
+          <p>
+To prevent possible information leakage from the ordering of the blank node ids
+these are processed through a PRF, i.e., the HMAC to give the canonized HMAC
+document shown below. This represents an ordered list of statements that will be
+subject to mandatory and selective disclosure, i.e., it is from this list that
+statements are grouped.
+          </p>
+          <pre class="example nohighlight" title="Canonical HMAC Document" data-include="TestVectors/ecdsa-sd-2026-p521/employ/addBaseDocHMACCanon.json"
+          data-include-format="text"></pre>
+          <p>
+The above canonical document gets grouped in to mandatory and non-mandatory
+statements. The final output of the selective disclosure transformation process
+is shown below. Each statement is now grouped as mandatory and non-mandatory and
+its index in the previous list of statements is remembered.
+          </p>
+          <pre class="example nohighlight" title="Add Base Transformation" data-include="TestVectors/ecdsa-sd-2026-p521/employ/addBaseTransform.json"
+          data-include-format="text"></pre>
+          <p>
+The next step is to create the base proof configuration and canonicalize it.
+This is shown in the following two examples.
+          </p>
+          <pre class="example nohighlight" title="Base Proof Configuration" data-include="TestVectors/ecdsa-sd-2026-p521/employ/addProofConfig.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="Canonical Base Proof Configuration" data-include="TestVectors/ecdsa-sd-2026-p521/employ/addProofConfigCanon.txt"
+          data-include-format="text"></pre>
+          <p>
+In the hashing step we compute the SHA-512 hash of the canonicalized proof
+options to produce the `proofHash` and we compute the SHA-512 hash of the join of
+all the mandatory nquads to produce the `mandatoryHash`. These are shown below
+in hexadecimal format.
+          </p>
+          <pre class="example nohighlight" title="Add Base Hashes" data-include="TestVectors/ecdsa-sd-2026-p521/employ/addHashData.json"
+          data-include-format="text"></pre>
+          <p>
+We compute the `baseSignature` over the concatenation of the `proofHash`,
+`proofPublicKey`, and `mandatoryHash` using the issuer's long term `privateKey`.
+We compute the `signatures` array by signing each non-mandatory nquad using the
+per `proofPrivateKey`. These signatures, the `proofPublicKey`, and
+`mandatoryPointers` which are fed to the final serialization step are
+shown below.
+          </p>
+          <pre class="example nohighlight" title="Add Base Signing" data-include="TestVectors/ecdsa-sd-2026-p521/employ/addRawBaseSignatureInfo.json"
+          data-include-format="text"></pre>
+          <p>
+Finally, the values above are run through the algorithm of
+[[[VC-DATA-INTEGRITY-1.1#SerializeBase-SIC]]] to produce the `proofValue` which is
+used in the signed base document shown below.
+          </p>
+          <pre class="example nohighlight" title="Signed Base Document" data-include="TestVectors/ecdsa-sd-2026-p521/employ/addSignedSDBase.json"
+          data-include-format="text"></pre>
+        </section>
+        <section>
+          <h4>Derived Proof</h4>
+          <p>
+In order to create a derived proof a holder starts with a signed document
+containing a base proof. The base document we will use for these test vectors is
+the final example from Section [[[#sd-2026-p521-employ-base-proof]]] above. The first
+step is to run the algorithm of [[[VC-DATA-INTEGRITY-1.1#ParseBase-SIC]]] to
+recover `baseSignature`, `publicKey`, `hmacKey`, `signatures`, and
+`mandatoryPointers` as shown below.
+          </p>
+          <pre class="example nohighlight" title="Recovered Base Signature Data" data-include="TestVectors/ecdsa-sd-2026-p521/employ/derivedRecoveredBaseData.json"
+          data-include-format="text"></pre>
+          <p>
+Next, the holder needs to indicate what, if anything else, they wish to reveal
+to the verifiers by specifying JSON pointers for selective disclosure.
+          </p>
+          <pre class="example nohighlight" title="Selective Disclosure Pointers" data-include="TestVectors/employSelective.json"
+          data-include-format="text"></pre>
+          <p>
+To produce the `revealDocument`, i.e., the unsigned document that will
+eventually be signed and sent to the verifier, we append the selective pointers
+to the mandatory pointers and input these combined pointers along with the
+document without proof to the algorithm of [[[VC-DATA-INTEGRITY-1.1#selectjsonld]]]
+to give the result shown below.
+          </p>
+          <pre class="example nohighlight" title="Unsigned Reveal Document" data-include="TestVectors/ecdsa-sd-2026-p521/employ/derivedUnsignedReveal.json"
+          data-include-format="text"></pre>
+          <p>
+Now that we know what the revealed document looks like, we need to furnish
+appropriately updated information to the verifier on which statements are
+mandatory, the signatures for the selected non-mandatory statements, and the
+mapping between canonical blank node ids for the reveal document and a subset of
+the HMAC blank node ids. The algorithm of
+[[[VC-DATA-INTEGRITY-1.1#CreateDisclosureData]]] computes this information. It
+groups the statements of the original document into mandatory, selective, and
+combined (mandatory plus selective) groups, and from these groups computes two
+lists of indexes:
+          </p>
+          <ul>
+            <li>
+`mandatoryIndexes`: the position of each mandatory statement among the
+statements of the reveal document. The verifier uses these to aggregate and
+hash the mandatory statements.
+            </li>
+            <li>
+`selectiveIndexes`: the position of each selectively disclosed, non-mandatory
+statement among the non-mandatory statements of the original document, that is,
+among the statements that were individually signed in the base proof.
+            </li>
+          </ul>
+          <p>
+The holder uses the `selectiveIndexes` to pick the signatures of the disclosed
+non-mandatory statements out of the original `signatures` list, as done in
+[[[VC-DATA-INTEGRITY-1.1#SerializeDerived-SIC]]]. The selective indexes (shown
+as `adjSignatureIndexes`) and the resulting filtered signatures are shown below.
+          </p>
+          <pre class="example nohighlight" title="Filtered Signatures" data-include="TestVectors/ecdsa-sd-2026-p521/employ/derivedAdjSignatures.json"
+          data-include-format="text"></pre>
+          <p>
+The last important piece of disclosure data is a mapping of canonical blank node
+ids to HMAC based ids, the `labelMap`, computed according to
+[[[VC-DATA-INTEGRITY-1.1#CreateDisclosureData]]]. This is shown below along with
+the rest of the disclosure data minus the reveal document.
+          </p>
+          <pre class="example nohighlight" title="Disclosure Data" data-include="TestVectors/ecdsa-sd-2026-p521/employ/derivedDisclosureData.json"
+          data-include-format="text"></pre>
+          <p>
+Finally using the disclosure data above with the algorithm of Section
+[[[VC-DATA-INTEGRITY-1.1#SerializeDerived-SIC]]] we obtain the signed derived (reveal)
+document shown below.
+          </p>
+          <pre class="example nohighlight" title="Signed Derived Document" data-include="TestVectors/ecdsa-sd-2026-p521/employ/derivedRevealDocument.json"
+          data-include-format="text"></pre>
+        </section>
+      </section>
+
+      <section>
+        <h3>Additional Example for Representation: ecdsa-sd-2026, with curve P-521</h3>
+        <p>
+Here we provide an additional example of basic `ecdsa-sd-2026` processing
+with curve P-521.
+To demonstrate selective disclosure features we break the test vectors into two
+groups based on those that would be generated by the issuer (base proof) and
+those that would be generated by the holder (derived proof).
+        </p>
+        <section>
+          <h4 id="sd-2026-p521-prc-base-proof">Base Proof</h4>
+          <p>
+In order to add a selective disclosure base proof to a document the issuer needs
+the following cryptographic key material:
+          </p>
+          <ol>
+            <li>
+The issuer's private/public key pair, i.e., the key pair corresponding to the
+verification method that will be part of the proof.
+            </li>
+            <li>
+A per proof private/public key pair created by the issuer just for this proof.
+This is an ephemeral, single use key pair where the private key is not kept
+after the proof has been generated.
+            </li>
+            <li>
+An HMAC key. This used to randomize the order of the blank node ids to avoid
+potential information leakage from the blank node id ordering. This is used only
+once and is shared between issuer and holder. The HMAC in this case is
+functioning as a pseudorandom function (PRF).
+            </li>
+          </ol>
+          <p>
+The key material used for generating the add base proof test vectors is shown
+below. Multibase representation is used for the P-521 key pairs and the HMAC key
+is given as a hexadecimal string. The per proof key pair uses the same curve
+as the issuer's key pair, and the HMAC key is 64 bytes long, the output length
+of SHA-512.
+          </p>
+          <pre class="example nohighlight" title="Private and Public keys for Signature"
+      data-include="TestVectors/ecdsa-sd-2026-p521/SDKeyMaterial.json"
+      data-include-format="text">
+          </pre>
+          <p>
+In our scenario a person will be issued a permanent resident credential as
+shown below.
+          </p>
+          <pre class="example nohighlight" title="Credential without Proof" data-include="TestVectors/prCredUnsigned.json"
+      data-include-format="text"></pre>
+          <p>
+The mandatory information as specified by the issuer is specified via an array
+of JSON pointers as shown below.
+          </p>
+          <pre class="example nohighlight" title="Mandatory Pointers" data-include="TestVectors/prCredMandatory.json"
+      data-include-format="text"></pre>
+          <p>
+The result of applying the above JSON pointers to the permanent resident
+credential is shown below.
+          </p>
+          <pre class="example nohighlight" title="JSON Pointers and Values" data-include="TestVectors/ecdsa-sd-2026-p521/prc/addPointerValues.json"
+      data-include-format="text"></pre>
+          <p>
+Transformation of the unsigned document begins with canonicalizing the document
+as shown below, using RDFC-1.0 with SHA-512 as its hash function (see
+<a href="#canon-and-hash">the RDFC-1.0 hash selection</a>).
+          </p>
+          <pre class="example nohighlight" title="Canonical Document" data-include="TestVectors/ecdsa-sd-2026-p521/prc/addBaseDocCanon.json"
+      data-include-format="text"></pre>
+          <p>
+To prevent possible information leakage from the ordering of the blank node ids
+these are processed through a PRF, i.e., the HMAC to give the canonized HMAC
+document shown below. This represents an ordered list of statements that will be
+subject to mandatory and selective disclosure, i.e., it is from this list that
+statements are grouped.
+          </p>
+          <pre class="example nohighlight" title="Canonical HMAC Document" data-include="TestVectors/ecdsa-sd-2026-p521/prc/addBaseDocHMACCanon.json"
+      data-include-format="text"></pre>
+          <p>
+The above canonical document gets grouped in to mandatory and non-mandatory
+statements. The final output of the selective disclosure transformation process
+is shown below. Each statement is now grouped as mandatory and non-mandatory and
+its index in the previous list of statements is remembered.
+          </p>
+          <pre class="example nohighlight" title="Add Base Transformation" data-include="TestVectors/ecdsa-sd-2026-p521/prc/addBaseTransform.json"
+      data-include-format="text"></pre>
+          <p>
+The next step is to create the base proof configuration and canonicalize it.
+This is shown in the following two examples.
+          </p>
+          <pre class="example nohighlight" title="Base Proof Configuration" data-include="TestVectors/ecdsa-sd-2026-p521/prc/addProofConfig.json"
+      data-include-format="text"></pre>
+          <pre class="example nohighlight" title="Canonical Base Proof Configuration" data-include="TestVectors/ecdsa-sd-2026-p521/prc/addProofConfigCanon.txt"
+      data-include-format="text"></pre>
+          <p>
+In the hashing step we compute the SHA-512 hash of the canonicalized proof
+options to produce the `proofHash` and we compute the SHA-512 hash of the join of
+all the mandatory nquads to produce the `mandatoryHash`. These are shown below
+in hexadecimal format.
+          </p>
+          <pre class="example nohighlight" title="Add Base Hashes" data-include="TestVectors/ecdsa-sd-2026-p521/prc/addHashData.json"
+      data-include-format="text"></pre>
+          <p>
+We compute the `baseSignature` over the concatenation of the `proofHash`,
+`proofPublicKey`, and `mandatoryHash` using the issuer's long term `privateKey`.
+We compute the `signatures` array by signing each non-mandatory nquad using the
+per `proofPrivateKey`. These signatures, the `proofPublicKey`, and
+`mandatoryPointers` which are fed to the final serialization step are
+shown below.
+          </p>
+          <pre class="example nohighlight" title="Add Base Signing" data-include="TestVectors/ecdsa-sd-2026-p521/prc/addRawBaseSignatureInfo.json"
+      data-include-format="text"></pre>
+          <p>
+Finally, the values above are run through the algorithm of Section
+[[[VC-DATA-INTEGRITY-1.1#SerializeBase-SIC]]] to produce the `proofValue` which is
+used in the signed base document shown below.
+          </p>
+          <pre class="example nohighlight" title="Signed Base Document" data-include="TestVectors/ecdsa-sd-2026-p521/prc/addSignedSDBase.json"
+      data-include-format="text"></pre>
+        </section>
+        <section>
+          <h4>Derived Proof</h4>
+          <p>
+In order to create a derived proof a holder starts with a signed document
+containing a base proof. The base document we will use for these test vectors is
+the final example from Section [[[#sd-2026-p521-prc-base-proof]]] above. The first
+step is to run the algorithm of [[[VC-DATA-INTEGRITY-1.1#ParseBase-SIC]]] to
+recover `baseSignature`, `publicKey`, `hmacKey`, `signatures`, and
+`mandatoryPointers` as shown below.
+          </p>
+          <pre class="example nohighlight" title="Recovered Base Signature Data" data-include="TestVectors/ecdsa-sd-2026-p521/prc/derivedRecoveredBaseData.json"
+      data-include-format="text"></pre>
+          <p>
+Next, the holder needs to indicate what, if anything else, they wish to reveal
+to the verifiers by specifying JSON pointers for selective disclosure.
+          </p>
+          <pre class="example nohighlight" title="Selective Disclosure Pointers" data-include="TestVectors/prCredSelective.json"
+      data-include-format="text"></pre>
+          <p>
+To produce the `revealDocument`, i.e., the unsigned document that will
+eventually be signed and sent to the verifier, we append the selective pointers
+to the mandatory pointers and input these combined pointers along with the
+document without proof to the algorithm of [[[VC-DATA-INTEGRITY-1.1#selectjsonld]]]
+to give the result shown below.
+          </p>
+          <pre class="example nohighlight" title="Unsigned Reveal Document" data-include="TestVectors/ecdsa-sd-2026-p521/prc/derivedUnsignedReveal.json"
+      data-include-format="text"></pre>
+          <p>
+Now that we know what the revealed document looks like, we need to furnish
+appropriately updated information to the verifier on which statements are
+mandatory, the signatures for the selected non-mandatory statements, and the
+mapping between canonical blank node ids for the reveal document and a subset of
+the HMAC blank node ids. The algorithm of
+[[[VC-DATA-INTEGRITY-1.1#CreateDisclosureData]]] computes this information. It
+groups the statements of the original document into mandatory, selective, and
+combined (mandatory plus selective) groups, and from these groups computes two
+lists of indexes:
+          </p>
+          <ul>
+            <li>
+`mandatoryIndexes`: the position of each mandatory statement among the
+statements of the reveal document. The verifier uses these to aggregate and
+hash the mandatory statements.
+            </li>
+            <li>
+`selectiveIndexes`: the position of each selectively disclosed, non-mandatory
+statement among the non-mandatory statements of the original document, that is,
+among the statements that were individually signed in the base proof.
+            </li>
+          </ul>
+          <p>
+The holder uses the `selectiveIndexes` to pick the signatures of the disclosed
+non-mandatory statements out of the original `signatures` list, as done in
+[[[VC-DATA-INTEGRITY-1.1#SerializeDerived-SIC]]]. The selective indexes (shown
+as `adjSignatureIndexes`) and the resulting filtered signatures are shown below.
+          </p>
+          <pre class="example nohighlight" title="Filtered Signatures" data-include="TestVectors/ecdsa-sd-2026-p521/prc/derivedAdjSignatures.json"
+      data-include-format="text"></pre>
+          <p>
+The last important piece of disclosure data is a mapping of canonical blank node
+ids to HMAC based ids, the `labelMap`, computed according to Section
+[[[VC-DATA-INTEGRITY-1.1#CreateDisclosureData]]]. This is shown below along with
+the rest of the disclosure data minus the reveal document.
+          </p>
+          <pre class="example nohighlight" title="Disclosure Data" data-include="TestVectors/ecdsa-sd-2026-p521/prc/derivedDisclosureData.json"
+      data-include-format="text"></pre>
+          <p>
+Finally using the disclosure data above with the algorithm of Section
+[[[VC-DATA-INTEGRITY-1.1#SerializeDerived-SIC]]] we obtain the signed derived (reveal)
+document shown below.
+          </p>
+          <pre class="example nohighlight" title="Signed Derived Document" data-include="TestVectors/ecdsa-sd-2026-p521/prc/derivedRevealDocument.json"
       data-include-format="text"></pre>
         </section>
       </section>

@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/citizenship/v4rc1"
+  ],
+  "type": [
+    "VerifiableCredential",
+    "PermanentResidentCardCredential"
+  ],
+  "issuer": {
+    "id": "did:key:zDnaeTHxNEBZoKaEo6PdA83fq98ebiFvo3X273Ydu4YmV96rg",
+    "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2P4z/DiPwAG0ALnwgz64QAAAABJRU5ErkJggg=="
+  },
+  "name": "Permanent Resident Card",
+  "description": "Permanent Resident Card from Government of Utopia.",
+  "credentialSubject": {
+    "type": [
+      "PermanentResident",
+      "Person"
+    ],
+    "givenName": "JANE",
+    "familyName": "SMITH",
+    "gender": "Female",
+    "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2P4v43hPwAHIgK1v4tX6wAAAABJRU5ErkJggg==",
+    "residentSince": "2015-01-01",
+    "commuterClassification": "C1",
+    "birthCountry": "Arcadia",
+    "birthDate": "1978-07-17",
+    "permanentResidentCard": {
+      "type": [
+        "PermanentResidentCard"
+      ],
+      "identifier": "83627465",
+      "lprCategory": "C09",
+      "lprNumber": "999-999-999"
+    }
+  },
+  "validFrom": "2024-12-16T00:00:00Z",
+  "validUntil": "2025-12-16T23:59:59Z",
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "ecdsa-sd-2026",
+    "created": "2026-12-07T18:00:00Z",
+    "verificationMethod": "did:key:z82LkuBieyGShVBhvtE2zoiD6Kma4tJGFtkAhxR5pfkp5QPw4LutoYWhvQCnGjdVn14kujQ#z82LkuBieyGShVBhvtE2zoiD6Kma4tJGFtkAhxR5pfkp5QPw4LutoYWhvQCnGjdVn14kujQ",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "u2V0AhVhg-kSrFjg6arZPr_V6w8nd17q7aUALU37pwMenoKcZ9raavr4QHT0KjR8tiovGK-wZGr0ueDJHJp-OZD5vFtJ-XdRFdff_XJb7IAzYmRlFI2rqEQCpoPq62wbQhvNNvBhzWDOBJANwJvzD-L4Yelt2LaBzzcm-s3iaDwq7ES6NLhczkCL1qyIEHfUAz8qZdkHlxRA0ytJYMAARIjNEVWZ3iJmqu8zd7v8AESIzRFVmd4iZqrvM3e7_ABEiM0RVZneImaq7zN3u_5RYYN11QTz_gXMRfNyE90tIciWkgt5E0730nyIOKsTFlT6jm2JrdZkEYReKLifB4XKwOjZaX_LRIHmAovrOaGg5bWDriNbGGaQf0X9mgXL2aZbgabkTxC3T8yG4IdlG1rU_KFhgxBbkt9phEwcNFRVboP5eGVzzUHg7L9-FpKVM18e1SDYMDY7nLLp8SD7MqCZyc0r46KlDKuBK1kQLwdKapu_DIt3LUJJSYUa3fa1ACj32Ha7OHzQzAIsD3DOFOOT92-byWGC6JwizoIIRU3UutaDah8bpvssBmoEM-3rIQSvU2XOiUfp1EOywDgYfcIEA3dFxOfP19Bvpo1k0cxIveuU4OjyaFz5TkoduqjcCwQ_xLW_jNou6w_SqxKTqFRjGEWJmHqJYYJxoy5Mn3y7gYfjACUFhufkOta5fF0nxFJTSAxvRx61Lr3gAqBLY9zuRKQJs9CXWI6gRsgdXk5BXoJ8DrebkmFQVus6odxzIPl5aUwZYLEKgV8vikmcHbxugxPKQ5pU3G1hgl6AOtzPmUuJc7V33zEBStaQuDG0veJXIHVyjB_MB2HHHgdE-6TEaYfk9Jwdl_YSryTe2IEj6pu06P8KufIiK1--ntJAC-WPvlP26qXtlW3lq1OPlrMbcVKQ_2uSlV8qgWGBz1ZiIpH2E-wPbWGPnA0g-E2lejoP86Ax8_b_MG_acpn5qeRUkahw5qUOEjTsRK4lNO5dtDb2QFfNDa6ham6ZeMu2HNSSb6OpagJOmpwe7MkaLGb74aWo_szzTIsmCqj9YYPEXdHIbAnBX81yNCC4jEpjBaVlpCzlUbV105A2hBbzDZJXcFk9S_HMOc9oceomzPQ0DIe8zGfD2vhW6KkoQl8w_jAujybJEiOz0BPNbayh007_OpAoUfkWGT9hP_ZSNc1hg26IrT2_xaVzu_DyGS4MqmWJCubFICoM6vGRpbhidtX5ZmviDKY3dCTxo6NOuEhEJrSyOMXopee-Qtj4w4uHNV3W-DDknFXawyHQ4xqnqbPLLy_9XTvQQ5sgzypxbCNJlWGAeX9lwAiXMlaF_13fLtX8miwrXVtZHaDipO0btInouaWjU9rTdOv7OSaWXeSXV5XaYA8zg477pZO2HR0Z2LAGNjZ8eW1sbsErGJ5crf4ne0QWF_rBpswfu3zcX0NUwlyxYYMahe7yxsKJ5dlDphB_k2cKKLdqcJdY5TKb5gf96BJPBvZfNiTRZpFbIFEVnH-A_eRVNTz87WoGWeMQUpE9hj1HShc0OUifzmIdeH25RoB2okb5QVHbIkrex4QQKdCycu1hgTIP9lnOjFrIIXO7rQ28fkt6f0yzYmKs3FvQUJoigwM-p4ZFTX_aCOso1vcbX1l4t-BUcGYvY-ZzEUybThO7tMfeRcb0WfeaZTAkRG41aD8ownAGiNQAQJdqHBiuCceADWGBYRB8uA8YV-VDoyMYr2n6LJNEPbISzn0dmqiFfP0iU-kzrW1C0QOlBKIUJgK_rxcL-q3qjOR4h799pyjNn3KBidAq_TuMUI1eE9KVk-usLust5iCxwzIfOMLHXKONV6HVYYGy1cj6Hxkyq10IHp8KOpOwNqouvlL43ZTdYbV-Ok40Dzx0og25589Cfbxz9niU-QHS1X8DxFu6UEJOkVzr0HVcvwZL7hmQ20Cp4GhD6TN_Vi2am7wYYmK6H107vH7I-EVhgeou15QeJJt7B-rTwMuWBFbzR6NZ8Ds_ThYz1_Vwmt9AUkDEtMqZy_H78LOn5B96D-LCynbeNGwwQHg_j738RNnX47G5YfTaJd8zWXdUMKSh1N8rY6MCX5vQ61AUnFvsyWGBhsojVjpR4fKh52qsk1v3I9LKQ_C8RgccV4caHuThxgarD0q4J8hjyksdTXx496IrE53Z01MQy3syADJSxBvX79tRARLNoO5y0lmPbKKilNcm1llTkCHuQj4qWieC5lC5YYPfjcOGFio6b-kTDg50Oaf5PL_85edDFlFYKnsh0PguUr96XaDJ1ZWg5N5GD4gHLNe_gsDo3nhp2-jnC8Un5iGpPlkCL4K9nvnS4pzsr0YeUOZTeb5bhqJXANSdskHGphVhgUYiQq6f5Xq6IOVFAOfmulENi4xo6yLrfvBL1_sBBVaDew3Y19BGCtIgQdzRpHxM8HRrrhXgetAsHRWyEDBEbe66fev_-PDsHagoNV4Gu2FWllu32RZ3VkiFUTv5A49aqWGDwN3wRmTQJFVuQMc9wvwx_Z3INvFp6gr1Eh4TVRqAXLRIQ3Sz96fI0iKE6hZUtAxf9fpU-yQMxZMOuSvRaL1W6SWSGWze-Cz-7IYTcgPn9QJ3-VBT55JcCbSfHnWL_rQhYYEbYYuYWr5ykVMOOl_GZrel51omFpyBjqMhLJKOEHompymzHVQ2FApRNKtm2YbAOXJqPYB80bV8_g32GztjwNhLdN_p8i7pCus1cfkiiIZQl-dP2NmsOMy9oN-F330-heFhgW7ONdbG59-3ssc_dJXfzCAuWThH4vqpNvYBDpG3e-UBVnZn2XTgq23bU0xz4x3zzgOYGsb4JjeTjuZvJBFo4VxTbTTEo4XJABC040KcoZQhuGSYBX6KZDniaYNpraLa0gWcvaXNzdWVy"
+  }
+}

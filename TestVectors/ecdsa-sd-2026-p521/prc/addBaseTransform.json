@@ -1,0 +1,112 @@
+{
+  "mandatoryPointers": [
+    "/issuer"
+  ],
+  "mandatory": {
+    "dataType": "Map",
+    "value": [
+      [
+        0,
+        "<did:key:zDnaeTHxNEBZoKaEo6PdA83fq98ebiFvo3X273Ydu4YmV96rg> <https://schema.org/image> <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2P4z/DiPwAG0ALnwgz64QAAAABJRU5ErkJggg==> .\n"
+      ],
+      [
+        5,
+        "_:u8k5tYrKlCO8ZgbpDTXFKcGHLcELCVMV2Y_XR_IBh0kQuju0Sv7m3jboQzULVg3UdKE1RCG4dukeUXLItDijOYg <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/citizenship#PermanentResidentCardCredential> .\n"
+      ],
+      [
+        6,
+        "_:u8k5tYrKlCO8ZgbpDTXFKcGHLcELCVMV2Y_XR_IBh0kQuju0Sv7m3jboQzULVg3UdKE1RCG4dukeUXLItDijOYg <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.w3.org/2018/credentials#VerifiableCredential> .\n"
+      ],
+      [
+        10,
+        "_:u8k5tYrKlCO8ZgbpDTXFKcGHLcELCVMV2Y_XR_IBh0kQuju0Sv7m3jboQzULVg3UdKE1RCG4dukeUXLItDijOYg <https://www.w3.org/2018/credentials#issuer> <did:key:zDnaeTHxNEBZoKaEo6PdA83fq98ebiFvo3X273Ydu4YmV96rg> .\n"
+      ]
+    ]
+  },
+  "nonMandatory": {
+    "dataType": "Map",
+    "value": [
+      [
+        1,
+        "_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/citizenship#PermanentResidentCard> .\n"
+      ],
+      [
+        2,
+        "_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <https://schema.org/identifier> \"83627465\" .\n"
+      ],
+      [
+        3,
+        "_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <https://w3id.org/citizenship#lprCategory> \"C09\" .\n"
+      ],
+      [
+        4,
+        "_:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw <https://w3id.org/citizenship#lprNumber> \"999-999-999\" .\n"
+      ],
+      [
+        7,
+        "_:u8k5tYrKlCO8ZgbpDTXFKcGHLcELCVMV2Y_XR_IBh0kQuju0Sv7m3jboQzULVg3UdKE1RCG4dukeUXLItDijOYg <https://schema.org/description> \"Permanent Resident Card from Government of Utopia.\" .\n"
+      ],
+      [
+        8,
+        "_:u8k5tYrKlCO8ZgbpDTXFKcGHLcELCVMV2Y_XR_IBh0kQuju0Sv7m3jboQzULVg3UdKE1RCG4dukeUXLItDijOYg <https://schema.org/name> \"Permanent Resident Card\" .\n"
+      ],
+      [
+        9,
+        "_:u8k5tYrKlCO8ZgbpDTXFKcGHLcELCVMV2Y_XR_IBh0kQuju0Sv7m3jboQzULVg3UdKE1RCG4dukeUXLItDijOYg <https://www.w3.org/2018/credentials#credentialSubject> _:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA .\n"
+      ],
+      [
+        11,
+        "_:u8k5tYrKlCO8ZgbpDTXFKcGHLcELCVMV2Y_XR_IBh0kQuju0Sv7m3jboQzULVg3UdKE1RCG4dukeUXLItDijOYg <https://www.w3.org/2018/credentials#validFrom> \"2024-12-16T00:00:00Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .\n"
+      ],
+      [
+        12,
+        "_:u8k5tYrKlCO8ZgbpDTXFKcGHLcELCVMV2Y_XR_IBh0kQuju0Sv7m3jboQzULVg3UdKE1RCG4dukeUXLItDijOYg <https://www.w3.org/2018/credentials#validUntil> \"2025-12-16T23:59:59Z\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .\n"
+      ],
+      [
+        13,
+        "_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/Person> .\n"
+      ],
+      [
+        14,
+        "_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/citizenship#PermanentResident> .\n"
+      ],
+      [
+        15,
+        "_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://schema.org/birthDate> \"1978-07-17\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .\n"
+      ],
+      [
+        16,
+        "_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://schema.org/familyName> \"SMITH\" .\n"
+      ],
+      [
+        17,
+        "_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://schema.org/gender> \"Female\" .\n"
+      ],
+      [
+        18,
+        "_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://schema.org/givenName> \"JANE\" .\n"
+      ],
+      [
+        19,
+        "_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://schema.org/image> <data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2P4v43hPwAHIgK1v4tX6wAAAABJRU5ErkJggg==> .\n"
+      ],
+      [
+        20,
+        "_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://w3id.org/citizenship#birthCountry> \"Arcadia\" .\n"
+      ],
+      [
+        21,
+        "_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://w3id.org/citizenship#commuterClassification> \"C1\" .\n"
+      ],
+      [
+        22,
+        "_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://w3id.org/citizenship#permanentResidentCard> _:u36t0OGRTAWtfaHvHRgmBHWA-2MhJOjnWfOM6DgzPk2ME0kaxdsNm824HXmSj4MjD7yYDocCRkKINU_UjGndejw .\n"
+      ],
+      [
+        23,
+        "_:uEFuzdPfBn7Nk7-9HEUv7goy18-5p-X3Z35dydE3x_izmnI4vutoUVBWHDLp0m_Q4rGef0Jrl0QfDFO4QOKFLkA <https://w3id.org/citizenship#residentSince> \"2015-01-01\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .\n"
+      ]
+    ]
+  },
+  "hmacKeyString": "00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF"
+}
