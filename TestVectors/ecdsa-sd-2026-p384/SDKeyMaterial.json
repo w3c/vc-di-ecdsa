@@ -1,0 +1,11 @@
+{
+  "baseKeyPair": {
+    "publicKeyMultibase": "z82LkuBieyGShVBhvtE2zoiD6Kma4tJGFtkAhxR5pfkp5QPw4LutoYWhvQCnGjdVn14kujQ",
+    "secretKeyMultibase": "z2fanyY7zgwNpZGxX5fXXibvScNaUWNprHU9dKx7qpVj7mws9J8LLt4mDB5TyH2GLHWkUc"
+  },
+  "proofKeyPair": {
+    "publicKeyMultibase": "z82Lkz2Q8SJMKYj1SYwUjaZqzUrWo7LAezveD4hu3eESJKmLZ9gqfshZkNBqUybaYLqh6pR",
+    "secretKeyMultibase": "z2fakh6sxReMz8rBgi3rS3YW3ZZ6tkh9M9bxFvMYWCqAsbP1DtVULjhiq6uSRHY7h96FY7"
+  },
+  "hmacKeyString": "00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF"
+}

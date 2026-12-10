@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/citizenship/v4rc1"
+  ],
+  "type": [
+    "VerifiableCredential",
+    "PermanentResidentCardCredential"
+  ],
+  "issuer": {
+    "id": "did:key:zDnaeTHxNEBZoKaEo6PdA83fq98ebiFvo3X273Ydu4YmV96rg",
+    "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2P4z/DiPwAG0ALnwgz64QAAAABJRU5ErkJggg=="
+  },
+  "validFrom": "2024-12-16T00:00:00Z",
+  "validUntil": "2025-12-16T23:59:59Z",
+  "credentialSubject": {
+    "type": [
+      "PermanentResident",
+      "Person"
+    ],
+    "birthCountry": "Arcadia"
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "ecdsa-sd-2026",
+    "created": "2026-12-07T18:00:00Z",
+    "verificationMethod": "did:key:z82LkuBieyGShVBhvtE2zoiD6Kma4tJGFtkAhxR5pfkp5QPw4LutoYWhvQCnGjdVn14kujQ#z82LkuBieyGShVBhvtE2zoiD6Kma4tJGFtkAhxR5pfkp5QPw4LutoYWhvQCnGjdVn14kujQ",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "u2V0BhVhg-kSrFjg6arZPr_V6w8nd17q7aUALU37pwMenoKcZ9raavr4QHT0KjR8tiovGK-wZGr0ueDJHJp-OZD5vFtJ-XdRFdff_XJb7IAzYmRlFI2rqEQCpoPq62wbQhvNNvBhzWDOBJANwJvzD-L4Yelt2LaBzzcm-s3iaDwq7ES6NLhczkCL1qyIEHfUAz8qZdkHlxRA0ytKGWGCXoA63M-ZS4lztXffMQFK1pC4MbS94lcgdXKMH8wHYcceB0T7pMRph-T0nB2X9hKvJN7YgSPqm7To_wq58iIrX76e0kAL5Y--U_bqpe2VbeWrU4-WsxtxUpD_a5KVXyqBYYHPVmIikfYT7A9tYY-cDSD4TaV6Og_zoDHz9v8wb9pymfmp5FSRqHDmpQ4SNOxEriU07l20NvZAV80NrqFqbpl4y7Yc1JJvo6lqAk6anB7syRosZvvhpaj-zPNMiyYKqP1hgWEQfLgPGFflQ6MjGK9p-iyTRD2yEs59HZqohXz9IlPpM61tQtEDpQSiFCYCv68XC_qt6ozkeIe_facozZ9ygYnQKv07jFCNXhPSlZPrrC7rLeYgscMyHzjCx1yjjVeh1WGDwN3wRmTQJFVuQMc9wvwx_Z3INvFp6gr1Eh4TVRqAXLRIQ3Sz96fI0iKE6hZUtAxf9fpU-yQMxZMOuSvRaL1W6SWSGWze-Cz-7IYTcgPn9QJ3-VBT55JcCbSfHnWL_rQhYYEbYYuYWr5ykVMOOl_GZrel51omFpyBjqMhLJKOEHompymzHVQ2FApRNKtm2YbAOXJqPYB80bV8_g32GztjwNhLdN_p8i7pCus1cfkiiIZQl-dP2NmsOMy9oN-F330-heFhgW7ONdbG59-3ssc_dJXfzCAuWThH4vqpNvYBDpG3e-UBVnZn2XTgq23bU0xz4x3zzgOYGsb4JjeTjuZvJBFo4VxTbTTEo4XJABC040KcoZQhuGSYBX6KZDniaYNpraLa0ogBYMJp8XIpNw4xx7Xwl4G4ZSZXDKoHl7MUi7tHfgLt7LZkimUFNI6eHP7Ge3-oem8UKxQFYML53sEcKNHH4r_AI1AO4OTsFeIVtOp95LplimpNbxvZi0FxQ43JGlh8xXbulCVjU3IQABAUH"
+  }
+}
