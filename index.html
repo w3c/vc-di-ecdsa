@@ -1269,6 +1269,9 @@ and the representation of the private key, are shown below.
         <p>
 Signing begins with a credential without an attached proof, which is converted
 to canonical form, and then hashed, as shown in the following three examples.
+Because this credential contains several blank nodes, its canonical form
+depends on the hash function used by RDFC-1.0, which is SHA-384 for
+P-384 keys (see <a href="#canon-and-hash">the RDFC-1.0 hash selection</a>).
         </p>
 
         <pre class="example nohighlight" title="Employment Authorization Credential without Proof" data-include="TestVectors/employmentAuth.json"
